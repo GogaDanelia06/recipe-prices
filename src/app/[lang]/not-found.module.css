@@ -1,0 +1,4 @@
+.panel { padding: clamp(48px, 12vh, 140px) var(--inset); border-radius: 40px; background: var(--panel); }
+.panel h1 { font-size: clamp(30px, 4vw, 60px); }
+.panel p { margin: 12px 0 32px; color: var(--soft); }
+.panel a { display: inline-block; padding: 14px 28px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; }

@@ -1,0 +1,31 @@
+.intro { display: grid; grid-template-columns: 1.05fr 1fr; min-height: min(56vh, 540px); overflow: hidden; border-radius: 40px; background: var(--panel); }
+.copy { align-self: center; padding: 40px 24px 40px var(--inset); }
+.copy h1 { margin: 18px 0 14px; font-size: clamp(32px, 4.4vw, 72px); }
+.copy > p:not([class]) { max-width: 34em; margin-bottom: 24px; color: var(--soft); font-size: clamp(17px, 1.3vw, 20px); }
+.marks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-weight: 500; }
+.draft { padding: 3px 12px; border: 1.5px dashed currentColor; border-radius: 99px; font-size: 15px; color: var(--tomato); }
+.picture { min-height: 300px; background: var(--shape); border-radius: 46% 0 0 54% / 60% 0 0 40%; overflow: hidden; }
+.columns { display: grid; grid-template-columns: 1.15fr 1fr; align-items: start; gap: 20px; margin-top: 20px; }
+.side { display: grid; gap: 20px; }
+.method, .health { padding: clamp(22px, 3vw, 48px); border-radius: 36px; }
+.method { background: var(--ink); color: #fff; }
+.method h2, .health h2 { font-size: clamp(24px, 2.2vw, 34px); }
+.method ol { counter-reset: step; margin-top: 20px; }
+.method li { position: relative; counter-increment: step; padding: 0 0 20px 44px; }
+.method li:last-child { padding-bottom: 0; }
+.method li::before { content: counter(step); position: absolute; left: 0; top: -4px; font-size: 26px; font-weight: 700; color: #f09a1c; }
+.health { background: var(--soft-panel); }
+.healthTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.reasons { margin: 14px 0 0 1.1em; list-style: disc; }
+.health h3 { margin: 22px 0 6px; font-size: 18px; }
+.health dl div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.health dd { font-weight: 700; }
+.health > p { margin-top: 14px; color: var(--soft); font-size: 15px; }
+@media (max-width: 960px) {
+  .intro, .columns { grid-template-columns: minmax(0, 1fr); }
+  .intro { border-radius: 28px; }
+  .copy { padding: 28px 22px; }
+  .picture { min-height: 0; height: 300px; border-radius: 54% 46% 0 0 / 22% 34% 0 0; }
+  .columns, .side { gap: 12px; }
+  .columns { margin-top: 12px; }
+}

@@ -1,0 +1,4 @@
+.badge { display: inline-block; padding: 4px 13px; border-radius: 99px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.badge[data-label="healthy"] { background: #dfeccf; color: #285a1a; }
+.badge[data-label="normal"] { background: #f5e8bd; color: #604900; }
+.badge[data-label="junk"] { background: #f7d9d0; color: #8c2712; }
