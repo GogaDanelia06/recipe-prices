@@ -5,6 +5,8 @@ import "@fontsource/firago/700.css";
 import "../globals.css";
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
+import { ShoppingListProvider } from "@/components/useShoppingList";
+import { getRecipes } from "@/data";
 import { t } from "@/i18n/dictionary";
 import { isLang } from "@/i18n/lang";
 
@@ -26,8 +28,10 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
   return (
     <html lang={lang}>
       <body>
-        <Header lang={lang} />
-        <main id="content">{children}</main>
+        <ShoppingListProvider recipeIds={(await getRecipes()).map((r) => r.id)}>
+          <Header lang={lang} />
+          <main id="content">{children}</main>
+        </ShoppingListProvider>
       </body>
     </html>
   );

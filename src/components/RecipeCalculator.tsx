@@ -6,7 +6,9 @@ import { formatLari } from "@/domain/money";
 import { MAX_SERVINGS, MIN_SERVINGS } from "@/domain/servings";
 import type { Catalog, Lang, Recipe } from "@/domain/types";
 import { t } from "@/i18n/dictionary";
-import { formatAmount, formatDay } from "@/i18n/format";
+import { formatAmount, formatDay, packText } from "@/i18n/format";
+import { AddToList } from "./AddToList";
+import { OldPrice } from "./OldPrice";
 import styles from "./RecipeCalculator.module.css";
 
 interface Props {
@@ -42,16 +44,8 @@ export function RecipeCalculator({ recipe, catalog, today, lang, startServings, 
     setOwned(next);
   };
 
-  const offerText = ({ choice }: CostLine) => {
-    if (!choice) return null;
-    const { product, offer, packs } = choice;
-    const store = stores.get(offer.storeId);
-    if (packs === null) {
-      const price = formatLari(Math.round((offer.price / product.packSize) * 1000));
-      return `${words.byWeight}, ${lang === "ka" ? `${words.perKilo} ${price}` : `${price} ${words.perKilo}`}, ${store}`;
-    }
-    return `${product.name[lang]}${packs > 1 ? ` × ${packs}` : ""}, ${store}`;
-  };
+  const offerText = ({ choice }: CostLine) =>
+    choice && `${packText(choice, lang)}, ${stores.get(choice.offer.storeId)}`;
 
   return (
     <section className={styles.panel} aria-labelledby="ingredients">
@@ -83,7 +77,7 @@ export function RecipeCalculator({ recipe, catalog, today, lang, startServings, 
               </div>
               {need.kind === "buy" && choice && (
                 <div className={styles.price}>
-                  {choice.offer.oldPrice && <s>{formatLari(choice.packs === null ? Math.round((choice.pay / choice.offer.price) * choice.offer.oldPrice) : choice.packs * choice.offer.oldPrice)}</s>}
+                  <OldPrice choice={choice} />
                   <b>{formatLari(choice.pay)}</b>
                 </div>
               )}
@@ -108,6 +102,7 @@ export function RecipeCalculator({ recipe, catalog, today, lang, startServings, 
         <strong data-testid="pay-total">{cost.missing.length > 0 && `${words.from} `}{formatLari(cost.pay)}</strong>
       </div>
       <p className={styles.used} data-testid="used-total">{words.used}: <b>{formatLari(cost.used)}</b>. {words.whyMore}</p>
+      <AddToList lang={lang} entry={{ recipeId: recipe.id, servings, owned: [...owned] }} ingredientIds={recipe.ingredients.map((i) => i.ingredientId)} />
       {seenOn && <p className={styles.seen}>{words.priceSeen} {formatDay(seenOn)}</p>}
     </section>
   );

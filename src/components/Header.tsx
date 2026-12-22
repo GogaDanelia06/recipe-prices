@@ -5,7 +5,9 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/domain/types";
 import { t } from "@/i18n/dictionary";
+import { formatCount } from "@/i18n/format";
 import styles from "./Header.module.css";
+import { useShoppingList } from "./useShoppingList";
 
 const OTHER: Record<Lang, { lang: Lang; name: string }> = { ka: { lang: "en", name: "English" }, en: { lang: "ka", name: "ქართული" } };
 
@@ -13,6 +15,7 @@ export function Header({ lang }: { lang: Lang }) {
   const words = t(lang);
   const pathname = usePathname();
   const query = useSearchParams().toString();
+  const count = useShoppingList().list.recipes.length;
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const other = OTHER[lang];
@@ -43,6 +46,10 @@ export function Header({ lang }: { lang: Lang }) {
           <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>
         ))}
       </nav>
+      <Link className={styles.list} href={`/${lang}/list`} aria-current={pathname === `/${lang}/list` ? "page" : undefined}
+        aria-label={count > 0 ? `${words.listTitle}: ${formatCount(count, lang)}` : words.listTitle}>
+        {words.list}{count > 0 && <b>{count}</b>}
+      </Link>
       <Link className={styles.lang} href={`/${other.lang}${pathname.slice(3)}${query && `?${query}`}`} lang={other.lang} hrefLang={other.lang}>
         {other.name}
       </Link>

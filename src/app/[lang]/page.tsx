@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Hero, type HeroProduct } from "@/components/hero/Hero";
 import { RecipeGrid } from "@/components/RecipeGrid";
 import { getCatalog, getRecipe, getRecipes } from "@/data";
+import { oldPayOf } from "@/domain/cost";
 import { isComplete, sortRecipes, summarize } from "@/domain/discover";
 import { tbilisiDate } from "@/domain/offers";
 import { t } from "@/i18n/dictionary";
@@ -31,7 +32,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       pack: packs === null ? product.name[lang].replace(/,.*$/, `, ${need.amount} ${lang === "ka" ? "გ" : "g"}`) : product.name[lang] + (packs > 1 ? ` × ${packs}` : ""),
       store: storeName(offer.storeId),
       pay,
-      ...(offer.oldPrice && { oldPay: Math.round((pay / offer.price) * offer.oldPrice) }),
+      oldPay: oldPayOf(choice) ?? undefined,
     }];
   });
   const starts = [

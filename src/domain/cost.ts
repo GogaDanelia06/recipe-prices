@@ -53,6 +53,10 @@ function priceFor(product: Product, offer: Offer, amount: number): Choice {
   return { product, offer, packs, pay: packs * offer.price, used };
 }
 
+/** What the same purchase cost before the discount. */
+export const oldPayOf = ({ offer, pay }: Choice): number | null =>
+  offer.oldPrice ? Math.round((pay / offer.price) * offer.oldPrice) : null;
+
 const unitPrice = ({ product, offer }: Choice) => offer.price / product.packSize;
 
 /** The offer that costs least at the till for this amount. */

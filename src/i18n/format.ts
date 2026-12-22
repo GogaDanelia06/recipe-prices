@@ -1,4 +1,6 @@
+import type { Choice } from "@/domain/cost";
 import type { HealthReason } from "@/domain/health";
+import { formatLari } from "@/domain/money";
 import type { Lang, Text, Unit } from "@/domain/types";
 import { t } from "./dictionary";
 
@@ -12,6 +14,20 @@ export function formatAmount(amount: number, unit: Unit, lang: Lang): string {
 
 export const formatCount = (count: number, lang: Lang): string =>
   `${count} ${count === 1 ? t(lang).recipeOne : t(lang).recipeMany}`;
+
+/** The pack to buy, or the price per kilo for food sold by weight. */
+export function packText({ product, offer, packs }: Choice, lang: Lang): string {
+  if (packs !== null) return `${product.name[lang]}${packs > 1 ? `\u00a0×\u00a0${packs}` : ""}`;
+  const { byWeight, perKilo } = t(lang);
+  const price = formatLari(Math.round((offer.price / product.packSize) * 1000));
+  return `${byWeight}, ${lang === "ka" ? `${perKilo} ${price}` : `${price} ${perKilo}`}`;
+}
+
+export const formatServings = (count: number, lang: Lang): string =>
+  lang === "ka" ? `${count} ულუფა` : `${count} ${count === 1 ? "serving" : "servings"}`;
+
+export const payAtStores = (count: number, lang: Lang): string =>
+  lang === "ka" ? `${count} მაღაზიაში გადაიხდი` : `You pay at ${count} ${count === 1 ? "store" : "stores"}`;
 
 export const shortText = (amount: string, lang: Lang): string => (lang === "ka" ? `აკლია ${amount}` : `${amount} more`);
 

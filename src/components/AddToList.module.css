@@ -1,0 +1,5 @@
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; }
+.add { padding: 16px 30px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 500; }
+.add:hover { background: #33312a; }
+.add[data-done="true"] { background: #dcebd0; color: #24501b; cursor: default; }
+.row a { padding: 6px 0; font-weight: 500; text-underline-offset: 5px; }
