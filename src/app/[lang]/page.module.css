@@ -1,0 +1,14 @@
+.starts { padding: clamp(56px, 10vh, 120px) clamp(12px, 5vw, 90px) clamp(40px, 7vh, 80px); }
+.starts h2, .cheapest h2 { font-size: clamp(30px, 3.6vw, 60px); }
+.starts ul { margin-top: 28px; }
+.starts li { border-top: 1px solid #cbc6ba; }
+.starts a { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; align-items: baseline; padding: 26px 18px; margin: 0 -18px; border-radius: 24px; text-decoration: none; transition: background .2s; }
+.starts a:hover { background: var(--panel); }
+.starts b { font-size: clamp(21px, 1.9vw, 30px); line-height: 1.25; }
+.starts span { color: var(--soft); }
+.cheapest > h2, .cheapest > p { padding: 0 clamp(12px, 5vw, 90px); }
+.cheapest > p { margin-top: 10px; color: var(--soft); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .starts a { grid-template-columns: 1fr; padding: 20px 18px; } }
+@media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }

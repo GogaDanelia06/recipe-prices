@@ -68,7 +68,7 @@ export const BASES: [ingredientId: string, color: string][] = [
   ["yogurt", "#fbf8f0"],
   ["red-beans", "#8f4a38"],
   ["flour", "#efdfbb"],
-  ["lettuce", "#a9cc72"],
-  ["spinach", "#5f8f45"],
+  ["lettuce", "#dbe8b8"],
+  ["spinach", "#cfdcb0"],
   ["tomato", "#e9c9a0"],
 ];

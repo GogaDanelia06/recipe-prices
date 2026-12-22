@@ -1,0 +1,90 @@
+import { expect, test } from "@playwright/test";
+import { getCatalog, getRecipe } from "@/data";
+import { costOf, needsFor } from "@/domain/cost";
+import { formatLari } from "@/domain/money";
+import { tbilisiDate } from "@/domain/offers";
+
+test.use({ launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } });
+
+async function bowlTotal() {
+  const catalog = await getCatalog();
+  const recipe = await getRecipe("chicken-rice-bowl");
+  if (!recipe) throw new Error("bowl is missing");
+  return formatLari(costOf(needsFor(recipe, 2, catalog), catalog, tbilisiDate(new Date())).pay);
+}
+
+test("the headline does not wait for the 3D scene", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("http://localhost:3101/en");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await context.close();
+});
+
+test("building the dish ends on its real price and can be replayed", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.locator("canvas")).toBeVisible();
+  await page.getByRole("button", { name: "Build this dish" }).click();
+  await expect(page.getByTestId("hero-total")).toHaveText(await bowlTotal(), { timeout: 20_000 });
+  await expect(page.getByRole("link", { name: "Open the recipe" })).toHaveAttribute("href", "/en/recipes/chicken-rice-bowl");
+  await page.getByRole("button", { name: "Watch again" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+});
+
+test("offers four starts and the six cheapest complete recipes", async ({ page }) => {
+  await page.goto("/en");
+  for (const start of ["recipes", "budget", "discounts", "at-home"]) {
+    await expect(page.locator(`main a[href="/en/${start}"]`).first()).toBeAttached();
+  }
+  const prices = await page.getByTestId("card-price").allTextContents();
+  expect(prices).toHaveLength(6);
+  const values = prices.map((p) => Number(p.replace("₾", "")));
+  expect(values).toEqual([...values].sort((a, b) => a - b));
+  await expect(page.getByText("Demo prices, not real ones").first()).toBeVisible();
+});
+
+test("reduced motion shows the finished bowl without a long scroll", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  await page.goto("http://localhost:3101/en");
+  await expect(page.getByTestId("hero-total")).toHaveText(await bowlTotal());
+  await expect(page.getByTestId("hero-total")).toBeVisible();
+  const height = await page.getByTestId("hero").evaluate((el) => el.getBoundingClientRect().height);
+  expect(height).toBeLessThan(1300);
+  await context.close();
+});
+
+test("without 3D a picture of the bowl is shown", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return type.startsWith("webgl") ? null : Reflect.apply(original, this, [type, ...rest]);
+    } as typeof original;
+  });
+  await page.goto("/en");
+  const still = page.getByTestId("hero-still");
+  await expect(still).toBeVisible();
+  expect(await still.evaluate(async (img: HTMLImageElement) => { await img.decode(); return img.naturalWidth; })).toBeGreaterThan(0);
+  await expect(page.getByTestId("hero-total")).toHaveText(await bowlTotal());
+});
+
+test("the still version keeps its text apart and off the dark shape", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/ka");
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-still", "true");
+  const gaps = await page.getByTestId("hero").evaluate((hero) => {
+    const box = (selector: string) => hero.querySelector(selector)!.getBoundingClientRect();
+    const total = box("[data-testid=hero-total]");
+    const shape = [...hero.querySelectorAll<SVGPathElement>("svg path")].find((path) => path.getBoundingClientRect().width > 0)!;
+    const toShape = shape.getScreenCTM()!.inverse();
+    const corner = new DOMPoint(total.right, total.bottom).matrixTransform(toShape);
+    return { text: box("h2").top - box("h1 + p").bottom, covered: shape.isPointInFill(corner) };
+  });
+  expect(gaps.text).toBeGreaterThan(24);
+  expect(gaps.covered).toBe(false);
+});
+
+test("nothing is wider than the screen", async ({ page }) => {
+  await page.goto("/ka");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});

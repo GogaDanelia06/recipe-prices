@@ -1,0 +1,12 @@
+.card { position: relative; display: grid; grid-template-rows: 210px 1fr; overflow: hidden; border-radius: 32px; background: var(--panel); }
+.picture { background: var(--shape); border-radius: 0 0 58% 42% / 0 0 26% 16%; overflow: hidden; }
+.picture svg { width: 172px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.card:hover .picture svg { transform: rotate(10deg) scale(1.05); }
+.body { display: flex; flex-direction: column; gap: 12px; padding: 20px 24px 22px; }
+.body h3 { font-size: 21px; line-height: 1.25; }
+.body a { text-decoration: none; }
+.body a::after { content: ""; position: absolute; inset: 0; border-radius: 32px; }
+.body a:focus-visible { outline: none; }
+.body a:focus-visible::after { outline: 3px solid var(--tomato); outline-offset: -4px; }
+.marks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--soft); font-size: 15px; }
+.body strong { margin-top: auto; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
