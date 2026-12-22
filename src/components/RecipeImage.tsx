@@ -5,7 +5,7 @@ import { Bowl } from "./illustration/Bowl";
 import styles from "./RecipeImage.module.css";
 
 /** The dish photo with its credit, or a drawn bowl until there is one. */
-export function RecipeImage({ recipe, lang, credit = false }: { recipe: Recipe; lang: Lang; credit?: boolean }) {
+export function RecipeImage({ recipe, lang, credit = false, sizes = "(max-width: 760px) 100vw, 50vw" }: { recipe: Recipe; lang: Lang; credit?: boolean; sizes?: string }) {
   const words = t(lang);
   if (!recipe.photo) {
     return (
@@ -17,7 +17,7 @@ export function RecipeImage({ recipe, lang, credit = false }: { recipe: Recipe; 
   const { src, author, license, licenseUrl, url } = recipe.photo;
   return (
     <figure className={styles.frame}>
-      <Image src={src} alt={recipe.name[lang]} fill sizes="(max-width: 760px) 100vw, 50vw" />
+      <Image src={src} alt={recipe.name[lang]} fill sizes={sizes} />
       {credit && <figcaption>{words.photoBy}: <a href={url}>{author}</a>, <a href={licenseUrl}>{license}</a>, {words.cropped}</figcaption>}
     </figure>
   );

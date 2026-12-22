@@ -11,7 +11,7 @@ const around = (count: number, radius: number, start = 0) =>
 // Rounded, so the server and the browser print the same text.
 const n = (value: number) => value.toFixed(1);
 
-const DRAW: Record<Shape, (color: string, inner: string) => ReactNode> = {
+export const DRAW: Record<Shape, (color: string, inner: string) => ReactNode> = {
   rounds: (color, inner) => [-1, 0, 1].map((k) => (
     <g key={k} transform={`translate(${k * 15} ${n(Math.abs(k) * 5)})`}>
       <circle r="17" fill={color} /><circle r="13.5" fill={inner} /><circle r="3" fill={color} opacity=".35" />

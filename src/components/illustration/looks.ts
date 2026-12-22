@@ -52,6 +52,24 @@ export const LOOKS: Record<string, Look> = {
   "burger-bun": look("halves", "#cf8d44", "#f3ddb0"),
   "hot-dog-bun": look("strips", "#d79d58", "#b8783a"),
   "dark-chocolate": look("chunks", "#4a2817", "#2f170b"),
+  bacon: look("strips", "#c4503f", "#f3d3c0"),
+  raisins: look("dots", "#4a2a2e", "#6b4046"),
+  "green-peas": look("dots", "#7fae3c", "#5f8c28"),
+  corn: look("dots", "#f2c53a", "#dba61f"),
+  mozzarella: look("halves", "#fdfcf7", "#efe9da"),
+  sulguni: look("chunks", "#fbf4dc", "#e6d9b0"),
+  salmon: look("strips", "#ef8a62", "#fbd0ba"),
+  broccoli: look("dots", "#4f8f3a", "#39702a"),
+  zucchini: look("rounds", "#4f8a35", "#e6efc2"),
+  beetroot: look("rounds", "#7c1f3f", "#a8335a"),
+  avocado: look("halves", "#5c7f33", "#7a4b28"),
+};
+
+/** What is inside the jar or carton, for food that has no shape of its own. */
+export const JARS: Record<string, string> = {
+  yogurt: "#fbf8f0", honey: "#e9a21f", "tomato-paste": "#c23a22", milk: "#fdfdfb", "sour-cream": "#fbf8f0", cream: "#fdf8ea",
+  "grape-juice": "#6b2448", mayonnaise: "#f7edc4", ketchup: "#c4281a", mustard: "#d9a520", tahini: "#d8bd8a", "soy-sauce": "#3a1f14",
+  "olive-oil": "#b7b13a", "sunflower-oil": "#f0cc4a", cocoa: "#5a3320", "cottage-cheese": "#fdfbf3",
 };
 
 /** The colour that fills the bowl: the first match wins. */

@@ -31,6 +31,7 @@ const words = {
   basicsNote: { ka: "მცირე რაოდენობაა, ამიტომ ჯამში არ შედის.", en: "Small amounts, so they are not in the total." },
   includeBasics: { ka: "ჯამში ესეც ჩათვალე", en: "Include basics in the total" },
   noPrice: { ka: "ფასი არ გვაქვს", en: "No price for" },
+  moreDishes: { ka: "კიდევ", en: "More dishes:" },
   noPriceShort: { ka: "ფასი არ გვაქვს", en: "no price" },
   from: { ka: "სულ მცირე", en: "from" },
   pay: { ka: "მაღაზიაში გადაიხდი", en: "You pay at the store" },

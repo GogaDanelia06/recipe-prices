@@ -111,6 +111,18 @@ test("discounts are biggest first and lead to recipes", async ({ page }) => {
   await expectBothTotals(page);
 });
 
+test("every discount has a picture, and extra dishes open on request", async ({ page }) => {
+  await page.goto("/en/discounts");
+  const discounts = page.getByTestId("discount");
+  for (const discount of await discounts.all()) {
+    await expect(discount.locator("svg").first()).toBeVisible();
+    expect(await discount.getByRole("link").count()).toBeLessThanOrEqual(4);
+  }
+  const more = discounts.filter({ has: page.locator("summary") }).first();
+  await more.locator("summary").click();
+  expect(await more.getByRole("link").count()).toBeGreaterThan(4);
+});
+
 test("a discount link opens a recipe that buys the discounted product", async ({ page }) => {
   await page.goto("/en/discounts");
   const eggs = page.getByTestId("discount").filter({ has: page.getByRole("heading", { name: "Egg, 10 pc" }) });
