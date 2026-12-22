@@ -98,6 +98,26 @@ export const DEMO_PRICES: Record<string, DemoPrice[]> = {
   sugar: [pack(1000, "b", 290), pack(5000, "a", 1390)],
   "sunflower-oil": [pack(1000, "b", 590, sale(720)), pack(3000, "a", 1890)],
   "olive-oil": [pack(500, "a", 1890), pack(250, "b", 1090)],
+  pork: [kilo("c", 1890), pack(600, "a", 1290)],
+  sulguni: [pack(400, "a", 990), kilo("c", 2390)],
+  "cottage-cheese": [pack(200, "b", 340), pack(400, "a", 590, sale(720))],
+  cream: [pack(200, "b", 420), pack(500, "a", 890)],
+  mozzarella: [pack(125, "b", 490), pack(250, "a", 890)],
+  zucchini: [kilo("c", 390)],
+  cabbage: [kilo("c", 120)],
+  beetroot: [kilo("c", 180)],
+  broccoli: [pack(400, "b", 590), kilo("c", 1390)],
+  lavash: [pack(300, "a", 220)],
+  "chicken-wings": [pack(1000, "a", 1090), kilo("b", 1190)],
+  "chicken-liver": [pack(500, "b", 420)],
+  corn: [pack(285, "a", 270)],
+  "green-peas": [pack(240, "a", 260), pack(400, "b", 390)],
+  avocado: [kilo("c", 1290)],
+  "soy-sauce": [pack(150, "b", 320), pack(500, "a", 690)],
+  raisins: [pack(200, "a", 380)],
+  bacon: [pack(150, "a", 690, sale(890))],
+  salmon: [pack(400, "a", 2190), kilo("c", 5900)],
+  "spring-onion": [pack(50, "c", 110)],
 };
 
 const SIZE_NAMES: Record<Unit, [small: { ka: string; en: string }, large?: { ka: string; en: string }]> = {
@@ -108,7 +128,7 @@ const SIZE_NAMES: Record<Unit, [small: { ka: string; en: string }, large?: { ka:
 
 export const demoProductId = (ingredientId: string, { size, store }: DemoPrice) => `${ingredientId}-${size}-${store}`;
 
-function sizeText(size: number, unit: Unit, lang: "ka" | "en") {
+export function sizeText(size: number, unit: Unit, lang: "ka" | "en") {
   const [small, large] = SIZE_NAMES[unit];
   return large && size >= 1000 ? `${size / 1000} ${large[lang]}` : `${size} ${small[lang]}`;
 }

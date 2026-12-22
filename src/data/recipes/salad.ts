@@ -46,4 +46,49 @@ export const salad = [
       ["სალათი საკაზმთან შეურიე, დაჭრილი ქათამი, პური და პარმეზანი მოაყარე.", "Toss the lettuce with the dressing and top with sliced chicken, croutons and parmesan."],
     ],
   }),
+  draft("salad", {
+    id: "beetroot-walnut-salad", minutes: 60, servings: 4,
+    name: ["ჭარხლის სალათი ნიგვზით", "Beetroot and walnut salad"],
+    about: ["მოხარშული ჭარხალი ნიგვზითა და ნივრით.", "Boiled beetroot with walnuts and garlic."],
+    ingredients: [["beetroot", 600], ["walnuts", 60], ["garlic", 5], ["coriander", 20], ["vinegar", 15], ["salt", 4]],
+    steps: [
+      ["ჭარხალი კანიანად 45–50 წუთი მოხარშე, გააცივე და გაფცქვენი.", "Boil the beetroot in its skin for 45–50 minutes, cool and peel."],
+      ["მსხვილ სახეხზე გახეხე.", "Grate it coarsely."],
+      ["დანაყილი ნიგოზი, ნიორი, ქინძი, ძმარი და მარილი შეურიე.", "Mix in the ground walnuts, garlic, coriander, vinegar and salt."],
+    ],
+  }),
+  draft("salad", {
+    id: "cabbage-carrot-salad", minutes: 15, servings: 4,
+    name: ["კომბოსტოსა და სტაფილოს სალათი", "Cabbage and carrot salad"],
+    about: ["ძალიან იაფი და ხრაშუნა სალათი.", "A very cheap, crunchy salad."],
+    ingredients: [["cabbage", 500], ["carrot", 200], ["dill", 15], ["vinegar", 20], ["sunflower-oil", 30], ["salt", 5], ["sugar", 5]],
+    steps: [
+      ["კომბოსტო თხლად დაჭერი, მარილი მოაყარე და ხელით მოსრისე.", "Shred the cabbage finely, sprinkle with the salt and rub with your hands."],
+      ["სტაფილო გახეხე და კამასთან ერთად დაუმატე.", "Grate the carrot and add it with the dill."],
+      ["ძმარი, ზეთი და შაქარი შეურიე და 10 წუთი გააჩერე.", "Mix in the vinegar, oil and sugar and leave for 10 minutes."],
+    ],
+  }),
+  draft("salad", {
+    id: "olivier-salad", minutes: 50, servings: 6,
+    name: ["ოლივიე", "Olivier salad"],
+    about: ["საახალწლო სალათი კარტოფილით, ბარდითა და ქათმით.", "The New Year salad with potato, peas and chicken."],
+    ingredients: [["potato", 500], ["carrot", 200], ["egg", 4], ["chicken", 250], ["green-peas", 240], ["cucumber", 200], ["mayonnaise", 150], ["salt", 5]],
+    steps: [
+      ["კარტოფილი და სტაფილო კანიანად 25 წუთი მოხარშე. კვერცხი ცალკე 10 წუთი ხარშე.", "Boil the potatoes and carrots in their skins for 25 minutes. Boil the eggs separately for 10 minutes."],
+      ["ქათამი 20 წუთი მოხარშე, სანამ შუაში ვარდისფერი აღარ იქნება.", "Boil the chicken for 20 minutes until there is no pink in the middle."],
+      ["ყველაფერი გააცივე და პატარა კუბებად დაჭერი.", "Cool everything and cut into small cubes."],
+      ["გაწურული ბარდა, მაიონეზი და მარილი შეურიე და მაცივარში 30 წუთით შედგი.", "Mix with the drained peas, mayonnaise and salt and chill for 30 minutes."],
+    ],
+  }),
+  draft("salad", {
+    id: "tuna-corn-salad", minutes: 15, servings: 2,
+    name: ["თინუსისა და სიმინდის სალათი", "Tuna and corn salad"],
+    about: ["სწრაფი სალათი გაზის გარეშე.", "A quick salad with no cooking."],
+    ingredients: [["tuna", 140], ["corn", 200], ["cucumber", 200], ["lettuce", 100], ["lemon", 0.5], ["olive-oil", 15], ["salt", 2]],
+    steps: [
+      ["თინუსი და სიმინდი გადაწურე.", "Drain the tuna and corn."],
+      ["კიტრი დაჭერი და სალათის ფურცელი დახიე.", "Slice the cucumber and tear the lettuce."],
+      ["ყველაფერი აურიე, ლიმონის წვენი, ზეთი და მარილი მოასხი.", "Toss everything with the lemon juice, oil and salt."],
+    ],
+  }),
 ];

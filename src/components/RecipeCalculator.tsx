@@ -6,7 +6,7 @@ import { formatLari } from "@/domain/money";
 import { MAX_SERVINGS, MIN_SERVINGS } from "@/domain/servings";
 import type { Catalog, Lang, Recipe } from "@/domain/types";
 import { t } from "@/i18n/dictionary";
-import { formatAmount, formatDay, methodSize, packText } from "@/i18n/format";
+import { formatAmount, formatDay, methodSize, packText, shopNameOf } from "@/i18n/format";
 import { AddToList } from "./AddToList";
 import { OldPrice } from "./OldPrice";
 import styles from "./RecipeCalculator.module.css";
@@ -80,6 +80,7 @@ export function RecipeCalculator({ recipe, catalog, today, lang, startServings, 
                 <small>
                   {need.kind === "owned" ? words.atHomeAlready : need.kind === "optional" ? words.optional : offerText(line) ?? `${words.noPrice}: ${nameOf(need.ingredientId)}`}
                 </small>
+                {need.kind === "buy" && shopNameOf(choice) && <small lang="ka">{shopNameOf(choice)}</small>}
               </div>
               {need.kind === "buy" && choice && (
                 <div className={styles.price}>

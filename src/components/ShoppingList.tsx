@@ -7,7 +7,7 @@ import { combineNeeds, groupByStore, removeRecipe, toggleId } from "@/domain/lis
 import { formatLari } from "@/domain/money";
 import type { Catalog, Lang, Recipe } from "@/domain/types";
 import { t } from "@/i18n/dictionary";
-import { formatAmount, formatDay, formatServings, packText, payAtStores } from "@/i18n/format";
+import { formatAmount, formatDay, formatServings, packText, shopNameOf, payAtStores } from "@/i18n/format";
 import { OldPrice } from "./OldPrice";
 import { Results } from "./Results";
 import styles from "./ShoppingList.module.css";
@@ -56,6 +56,7 @@ export function ShoppingList({ recipes, catalog, today, lang }: Props) {
           <span>
             <b>{nameOf(ingredientId)}</b>
             <small>{choice && `${packText(choice, lang)}, `}{words.need} {amountOf(line)}</small>
+            {shopNameOf(choice) && <small lang="ka">{shopNameOf(choice)}</small>}
           </span>
         </label>
         {choice && <span className={styles.price}><OldPrice choice={choice} /><b>{formatLari(choice.pay)}</b></span>}

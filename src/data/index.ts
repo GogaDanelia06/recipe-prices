@@ -3,6 +3,7 @@ import type { Catalog, Recipe } from "@/domain/types";
 import { ingredients } from "./ingredients";
 import { demoOffers } from "./offers";
 import { matches, products, stores } from "./products";
+import { realMatches, realOffers, realProducts, realStores } from "./real";
 import { breakfast } from "./recipes/breakfast";
 import { dessert } from "./recipes/dessert";
 import { main } from "./recipes/main";
@@ -13,11 +14,14 @@ import { soup } from "./recipes/soup";
 /** The test version shows drafts so the owner can review them; the public site must not. */
 const SHOW_DRAFTS = true;
 
+export const demoCatalog = (today: string): Catalog => ({ ingredients, stores, products, matches, offers: demoOffers(today) });
+export const realCatalog: Catalog = { ingredients, stores: realStores, products: realProducts, matches: realMatches, offers: realOffers };
+
 const allRecipes: Recipe[] = [...breakfast, ...soup, ...main, ...salad, ...snack, ...dessert];
 
 // These are async so that a database can replace the files without changing any page.
 export async function getCatalog(now = new Date()): Promise<Catalog> {
-  return { ingredients, stores, products, matches, offers: demoOffers(tbilisiDate(now)) };
+  return process.env.DEMO_PRICES === "1" ? demoCatalog(tbilisiDate(now)) : realCatalog;
 }
 
 export async function getRecipes(): Promise<Recipe[]> {

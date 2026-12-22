@@ -2,6 +2,9 @@ import { defineConfig } from "@playwright/test";
 
 const url = "http://localhost:3101";
 
+// Page tests use the invented prices, because real ones change every day.
+process.env.DEMO_PRICES = "1";
+
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Hero, type HeroProduct } from "@/components/hero/Hero";
+import { PriceNote } from "@/components/PriceNote";
 import { RecipeGrid } from "@/components/RecipeGrid";
 import { getCatalog, getRecipe, getRecipes } from "@/data";
 import { oldPayOf } from "@/domain/cost";
@@ -23,12 +24,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const [hero] = summarize([heroRecipe], catalog, today);
   const cheapest = sortRecipes(summarize(recipes, catalog, today).filter(isComplete), "cheapest").slice(0, CHEAPEST_SHOWN);
   const storeName = (id: string) => catalog.stores.find((s) => s.id === id)?.name[lang] ?? "";
-  const products: HeroProduct[] = (hero?.cost.lines ?? []).flatMap(({ need, choice }) => {
-    if (need.kind !== "buy" || !choice) return [];
+  const products: HeroProduct[] = (hero?.cost.lines ?? []).flatMap(({ need, choice }): HeroProduct[] => {
+    if (need.kind !== "buy") return [];
+    const name = catalog.ingredients.find((i) => i.id === need.ingredientId)?.name[lang] ?? "";
+    if (!choice) return [{ id: need.ingredientId, name, pack: name, store: words.noPriceShort, pay: null }];
     const { product, offer, packs, pay } = choice;
     return [{
       id: need.ingredientId,
-      name: catalog.ingredients.find((i) => i.id === need.ingredientId)?.name[lang] ?? "",
+      name,
       pack: packs === null ? product.name[lang].replace(/,.*$/, `, ${need.amount} ${lang === "ka" ? "გ" : "g"}`) : product.name[lang] + (packs > 1 ? ` × ${packs}` : ""),
       store: storeName(offer.storeId),
       pay,
@@ -45,7 +48,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero lang={lang} recipeId={heroRecipe.id} recipeName={heroRecipe.name[lang]} products={products}
-        used={hero?.cost.used ?? 0} kcal={Math.round(hero?.health.perServing.kcal ?? 0)} />
+        used={hero?.cost.used ?? 0} kcal={Math.round(hero?.health.perServing.kcal ?? 0)} note={<PriceNote lang={lang} />} />
       <section className={styles.starts} aria-labelledby="starts">
         <h2 id="starts">{words.whereStart}</h2>
         <ul>

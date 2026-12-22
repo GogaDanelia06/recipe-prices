@@ -2,7 +2,7 @@
 
 Recipes in Georgian and English that show what a dish costs at today's store prices, how healthy it is, and what to buy where.
 
-**All prices and stores are invented for now.** Real prices are phase 2. Every page is hidden from search engines until then.
+Prices come from the public online lists of 2 Nabiji, Agrohub and Europroduct. Every page is hidden from search engines until the owner approves the recipes.
 
 ## Run it
 
@@ -26,10 +26,26 @@ Open http://localhost:3100.
 
 Run `npm run e2e` with nothing else heavy running: the test browser draws the 3D bowl on the processor.
 
+## Update the prices
+
+```bash
+npm run prices
+```
+
+It takes about 5 minutes: one request every 1.5 seconds per store. Run it once a day. A price older than 7 days is no longer used, so without updates recipes lose their prices.
+
+- `scripts/prices/collect.mjs` saves each store's list to `data/collected/` (not in git). A store that fails keeps its last list.
+- `scripts/prices/publish.mjs` puts the linked products on the site, in `src/data/real/prices.json`. Lines starting with `CHECK` need a person: the product was renamed or its price moved by more than 70%, so its last price was kept.
+- `src/data/real/links.json` says which store product is which ingredient. `size` is the pack in the ingredient's unit, or for `"soldBy": "weight"` the amount the price is for. For canned food it is an estimate of the drained weight. `share` is one piece as a part of the priced amount (a lemon is counted as 120 g).
+
+See `docs/price-sources.md` for which stores are used and why.
+
+To see the site with invented prices, as the page tests do, run `DEMO_PRICES=1 npm run dev`.
+
 ## Add a recipe
 
 1. Add it to the file for its meal in `src/data/recipes/`. Amounts are for the recipe's own number of servings, in the ingredient's unit (grams, millilitres or pieces).
-2. If it needs a new ingredient, add that to `src/data/ingredients.ts` with nutrition per 100 g and the source. Give it a price in `src/data/products.ts`, or its cost shows as "from".
+2. If it needs a new ingredient, add that to `src/data/ingredients.ts` with nutrition per 100 g and the source. Link it to store products in `src/data/real/links.json` and give it a demo price in `src/data/products.ts`. Without a price, a dish's cost shows as "from".
 3. Run `npm test`. It checks names, amounts, languages and nutrition, and says what is missing.
 
 New recipes are drafts. After the owner approves one in `docs/recipe-review.md`, add `approved: true` to it. `SHOW_DRAFTS` in `src/data/index.ts` must be `false` before the site goes public.
@@ -40,7 +56,7 @@ Save it as `public/photos/<recipe id>.webp`, about 1200 pixels wide, and add its
 
 ## Change a demo price
 
-Edit `DEMO_PRICES` in `src/data/products.ts`. Prices are in tetri: `399` is 3.99₾. `sale(560)` adds the old price, and `kilo(...)` is for food sold by weight. The home page dish is `chicken-rice-bowl`, so its prices change there too.
+Edit `DEMO_PRICES` in `src/data/products.ts`. Prices are in tetri: `399` is 3.99₾. `sale(560)` adds the old price, and `kilo(...)` is for food sold by weight. Only the page tests use these.
 
 ## Where things are
 

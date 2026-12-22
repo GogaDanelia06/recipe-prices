@@ -63,19 +63,20 @@ export interface Recipe {
   ingredients: RecipeIngredient[];
 }
 
-export type StoreId = "a" | "b" | "c";
+export type StoreId = "a" | "b" | "c" | "nabiji" | "agrohub" | "europroduct";
 
 export interface Store {
   id: StoreId;
   name: Text;
-  demo: true;
+  /** Invented for testing. Demo and real stores are never in one catalog. */
+  demo: boolean;
 }
 
 export interface Product {
   id: string;
   name: Text;
-  brand?: string;
-  barcode?: string;
+  /** What the store itself calls it, so a shopper can find it. */
+  shopName?: string;
   /** Pack size, or for food sold by weight the amount the price is for. */
   packSize: number;
   unit: Unit;

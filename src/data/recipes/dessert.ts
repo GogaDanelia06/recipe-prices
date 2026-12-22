@@ -48,4 +48,39 @@ export const dessert = [
       ["ფორმაში ჩაასხი და 175 გრადუსზე 25 წუთი გამოაცხვე. შუა ოდნავ რბილი უნდა დარჩეს, მაგრამ თხევადი არა. სრულად გააცივე და დაჭერი.", "Pour into a tin and bake at 175°C for 25 minutes. The middle should stay slightly soft but not liquid. Cool completely before cutting."],
     ],
   }),
+  draft("dessert", {
+    id: "baked-apples", minutes: 40, servings: 4,
+    name: ["გამომცხვარი ვაშლი ნიგვზით", "Baked apples with walnuts"],
+    about: ["ვაშლი ნიგვზის, ქიშმიშისა და თაფლის შიგთავსით.", "Apples filled with walnuts, raisins and honey."],
+    ingredients: [["apple", 800], ["walnuts", 50], ["raisins", 40], ["honey", 40], ["cinnamon", 2], ["butter", 15]],
+    steps: [
+      ["ვაშლს ზემოდან გული ამოაჭერი, ძირი დატოვე.", "Cut the core out of the apples from the top, leaving the base."],
+      ["დაჭრილი ნიგოზი, ქიშმიში, თაფლი და დარიჩინი შეურიე და ვაშლში ჩადე.", "Mix the chopped walnuts, raisins, honey and cinnamon and fill the apples."],
+      ["ზემოდან კარაქის ნაჭრები დაადე და 180 გრადუსზე 25–30 წუთი აცხვე.", "Dot with the butter and bake at 180°C for 25–30 minutes."],
+    ],
+  }),
+  draft("dessert", {
+    id: "rice-pudding", minutes: 45, servings: 4,
+    name: ["ბრინჯის პუდინგი", "Rice pudding"],
+    about: ["რძიანი დესერტი ქიშმიშითა და დარიჩინით.", "A milky dessert with raisins and cinnamon."],
+    ingredients: [["rice", 150], ["milk", 1000], ["sugar", 50], ["raisins", 50], ["cinnamon", 2], ["salt", 1]],
+    steps: [
+      ["ბრინჯი გარეცხე და რძესა და მარილთან ერთად ადუღებამდე მიიყვანე.", "Rinse the rice and bring to the boil with the milk and salt."],
+      ["დაბალ ცეცხლზე 25–30 წუთი ხარშე და ხშირად მოურიე.", "Simmer for 25–30 minutes, stirring often."],
+      ["შაქარი და ქიშმიში დაუმატე და 5 წუთში გადმოდგი.", "Add the sugar and raisins and take off the heat after 5 minutes."],
+      ["დარიჩინი მოაყარე. თბილიც გემრიელია და ცივიც.", "Finish with the cinnamon. Good both warm and cold."],
+    ],
+  }),
+  draft("dessert", {
+    id: "banana-bread", minutes: 70, servings: 8,
+    name: ["ბანანის პური", "Banana bread"],
+    about: ["რბილი ნამცხვარი მწიფე ბანანით.", "A soft cake made with ripe bananas."],
+    ingredients: [["banana", 400], ["flour", 250], ["egg", 2], ["butter", 80], ["sugar", 100], ["baking-powder", 10], ["walnuts", 50], ["cinnamon", 2], ["salt", 2]],
+    steps: [
+      ["ბანანი დაჭყლიტე და გამდნარი კარაქი, კვერცხი და შაქარი შეურიე.", "Mash the bananas and mix with the melted butter, eggs and sugar."],
+      ["ფქვილი, გამაფხვიერებელი, დარიჩინი და მარილი დაუმატე და მოკლედ აურიე.", "Add the flour, baking powder, cinnamon and salt and mix briefly."],
+      ["დაჭრილი ნიგოზი ჩაურიე და ცომი ფორმაში ჩაასხი.", "Fold in the chopped walnuts and pour into a loaf tin."],
+      ["175 გრადუსზე 50–55 წუთი აცხვე, სანამ შუაში ჩარჭობილი ჩხირი მშრალი ამოვა.", "Bake at 175°C for 50–55 minutes until a skewer comes out clean."],
+    ],
+  }),
 ];

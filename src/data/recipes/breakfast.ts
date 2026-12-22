@@ -50,4 +50,51 @@ export const breakfast = [
       ["თითოეული მხარე 1–2 წუთი შეწვი, სანამ მოოქროსფრდება. თაფლთან ერთად მიირთვი.", "Cook for 1–2 minutes on each side until golden. Serve with the honey."],
     ],
   }),
+  draft("breakfast", {
+    id: "avocado-toast", minutes: 15, servings: 2,
+    name: ["ტოსტი ავოკადოთი და კვერცხით", "Avocado and egg toast"],
+    about: ["სწრაფი საუზმე ავოკადოთი და მოხარშული კვერცხით.", "A quick breakfast with avocado and boiled egg."],
+    ingredients: [["bread", 160], ["avocado", 200], ["egg", 2], ["lemon", 0.5], ["salt", 2], ["pepper", 1]],
+    steps: [
+      ["კვერცხი 8–9 წუთი მოხარშე, გააცივე და დაჭერი.", "Boil the eggs for 8–9 minutes, cool and slice them."],
+      ["პური მშრალ ტაფაზე ორივე მხრიდან გააწითლე.", "Toast the bread on both sides in a dry pan."],
+      ["ავოკადო ჩანგლით დაჭყლიტე და ლიმონის წვენი, მარილი და პილპილი შეურიე.", "Mash the avocado with a fork and mix in the lemon juice, salt and pepper."],
+      ["პურს ავოკადო წაუსვი და კვერცხი დააწყვე.", "Spread the avocado on the toast and top with the egg."],
+    ],
+  }),
+  draft("breakfast", {
+    id: "cottage-cheese-fritters", minutes: 30, servings: 3,
+    name: ["ხაჭოს ბლინები", "Cottage cheese fritters"],
+    about: ["რბილი ხაჭოს ბლინები არაჟნით.", "Soft cottage cheese fritters with sour cream."],
+    ingredients: [["cottage-cheese", 400], ["egg", 1], ["flour", 80], ["sugar", 30], ["sour-cream", 100], ["sunflower-oil", 30], ["salt", 1]],
+    steps: [
+      ["ხაჭო კარგად გაწურე, რომ ბლინი არ დაიშალოს.", "Drain the cottage cheese well so the fritters hold together."],
+      ["ხაჭოს კვერცხი, ფქვილი, შაქარი და მარილი შეურიე.", "Mix the cottage cheese with the egg, flour, sugar and salt."],
+      ["სველი ხელით პატარა ბრტყელი ბურთულები გააკეთე.", "With wet hands, shape into small flat cakes."],
+      ["საშუალო ცეცხლზე თითოეული მხარე 3–4 წუთი შეწვი და არაჟანთან ერთად მიირთვი.", "Fry over medium heat for 3–4 minutes on each side and serve with the sour cream."],
+    ],
+  }),
+  draft("breakfast", {
+    id: "banana-oat-pancakes", minutes: 20, servings: 2,
+    name: ["ბანანისა და შვრიის ბლინები", "Banana oat pancakes"],
+    about: ["ბლინები ფქვილისა და დამატებული შაქრის გარეშე.", "Pancakes with no flour or added sugar."],
+    ingredients: [["banana", 240], ["egg", 2], ["oats", 80], ["milk", 60], ["cinnamon", 1], ["sunflower-oil", 10]],
+    steps: [
+      ["ბანანი დაჭყლიტე, კვერცხი და რძე დაუმატე და ათქვიფე.", "Mash the bananas, add the eggs and milk, and whisk."],
+      ["შვრია და დარიჩინი შეურიე და 5 წუთი გააჩერე.", "Stir in the oats and cinnamon and leave for 5 minutes."],
+      ["პატარა ბლინები დაბალ ცეცხლზე თითოეული მხრიდან 2–3 წუთი შეწვი.", "Fry small pancakes over low heat for 2–3 minutes on each side."],
+    ],
+  }),
+  draft("breakfast", {
+    id: "bacon-eggs", minutes: 15, servings: 2,
+    name: ["კვერცხი ბეკონით", "Bacon and eggs"],
+    about: ["ნოყიერი საუზმე ბეკონით, პომიდვრითა და პურით.", "A filling breakfast with bacon, tomato and bread."],
+    ingredients: [["egg", 4], ["bacon", 120], ["tomato", 200], ["bread", 120], ["pepper", 1]],
+    steps: [
+      ["ბეკონი ცივ ტაფაზე დააწყვე და საშუალო ცეცხლზე გააწითლე. გადმოიღე.", "Lay the bacon in a cold pan and fry over medium heat until crisp. Take it out."],
+      ["იმავე ცხიმში დაჭრილი პომიდორი 2 წუთი მოწვი.", "Fry the sliced tomatoes in the same fat for 2 minutes."],
+      ["კვერცხი ჩაახალე და შეწვი, სანამ ცილა მთლიანად გამაგრდება.", "Crack in the eggs and fry until the whites are fully set."],
+      ["ბეკონთან და პურთან ერთად მიირთვი.", "Serve with the bacon and bread."],
+    ],
+  }),
 ];

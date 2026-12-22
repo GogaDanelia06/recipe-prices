@@ -2,14 +2,14 @@ import { statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { healthOf } from "@/domain/health";
 import { MEALS } from "@/domain/types";
-import { catalogFor, getCatalog, getRecipe, getRecipes } from "./index";
+import { catalogFor, demoCatalog, getRecipe, getRecipes } from "./index";
 import { validateData } from "./schema";
 
-const catalog = await getCatalog(new Date("2026-12-22T10:00:00Z"));
+const catalog = demoCatalog("2026-12-22");
 const recipes = await getRecipes();
 
-it("has 30 valid recipes with unique ids", () => {
-  expect(recipes).toHaveLength(30);
+it("has 64 valid recipes with unique ids", () => {
+  expect(recipes).toHaveLength(64);
   expect(validateData(catalog, recipes)).toEqual([]);
 });
 

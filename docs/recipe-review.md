@@ -34,6 +34,40 @@ For the owner. Open each recipe on the website, tick what is right and write cor
 | ფელამუში / Pelamushi | 4 | ჩვეულებრივი / normal (2) | 334 | ☐ | ☐ | ☐ | ☐ | ☐ |
 | ვაშლის ღვეზელი / Apple pie | 8 | ჩვეულებრივი / normal (3) | 399 | ☐ | ☐ | ☐ | ☐ | ☐ |
 | შოკოლადის ბრაუნი / Chocolate brownies | 9 | ჯანკი / junk (6) | 446 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ტოსტი ავოკადოთი და კვერცხით / Avocado and egg toast | 2 | ჩვეულებრივი / normal (5) | 452 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ხაჭოს ბლინები / Cottage cheese fritters | 3 | ჯანკ ფუდი / junk (6) | 438 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ბანანისა და შვრიის ბლინები / Banana oat pancakes | 2 | ჯანსაღი / healthy (2) | 391 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| კვერცხი ბეკონით / Bacon and eggs | 2 | ჯანკ ფუდი / junk (6) | 558 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ბორში / Borscht | 6 | ჯანსაღი / healthy (1) | 298 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ქათმის წვნიანი ვერმიშელით / Chicken noodle soup | 4 | ჩვეულებრივი / normal (5) | 499 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| სოკოს კრემსუპი / Cream of mushroom soup | 4 | ჩვეულებრივი / normal (3) | 256 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| მაწვნის სუპი / Matsoni soup | 4 | ჩვეულებრივი / normal (5) | 288 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ბოსტნეულისა და ლობიოს წვნიანი / Vegetable and bean soup | 4 | ჯანსაღი / healthy (1) | 306 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ოჯახური / Ojakhuri | 4 | ჯანკ ფუდი / junk (6) | 658 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| შქმერული / Shkmeruli | 4 | ჩვეულებრივი / normal (5) | 777 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| კარბონარა / Carbonara | 2 | ჯანკ ფუდი / junk (7) | 815 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| სპაგეტი ბოლონეზე / Spaghetti bolognese | 4 | ჯანკ ფუდი / junk (6) | 718 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ქათამი ბროკოლითა და ბრინჯით / Chicken with broccoli and rice | 2 | ჯანსაღი / healthy (1) | 596 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| აჯაფსანდალი / Ajapsandali | 4 | ჯანსაღი / healthy (1) | 287 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ბულგარული წიწაკის ტოლმა / Stuffed peppers | 4 | ჩვეულებრივი / normal (5) | 503 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ქათმის ღვიძლი ხახვით / Chicken liver with onions | 3 | ჩვეულებრივი / normal (5) | 388 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ფლავი ღორის ხორცით / Pork pilaf | 6 | ჯანკ ფუდი / junk (6) | 646 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| მაკარონი სოკოთი და ნაღებით / Creamy mushroom pasta | 2 | ჯანკ ფუდი / junk (6) | 760 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| კატლეტი პიურეთი / Beef patties with mash | 4 | ჯანკ ფუდი / junk (6) | 698 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ორაგული ბროკოლითა და კარტოფილით / Baked salmon with broccoli and potatoes | 2 | ჩვეულებრივი / normal (5) | 629 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ოსპის ჩაშუშული ბოსტნეულით / Lentil and vegetable stew | 4 | ჯანსაღი / healthy (0) | 363 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ჭარხლის სალათი ნიგვზით / Beetroot and walnut salad | 4 | ჯანსაღი / healthy (2) | 166 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| კომბოსტოსა და სტაფილოს სალათი / Cabbage and carrot salad | 4 | ჯანსაღი / healthy (1) | 120 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ოლივიე / Olivier salad | 6 | ჩვეულებრივი / normal (3) | 378 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| თინუსისა და სიმინდის სალათი / Tuna and corn salad | 2 | ჯანსაღი / healthy (0) | 217 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| მჭადი სულგუნით / Mchadi with sulguni | 4 | ჯანკ ფუდი / junk (6) | 601 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ლობიანი / Lobiani | 6 | ჩვეულებრივი / normal (3) | 599 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ქათმის ფრთები თაფლითა და სოიოთი / Honey soy chicken wings | 4 | ჩვეულებრივი / normal (5) | 569 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ყველიანი ლავაში / Cheese lavash | 2 | ჯანკ ფუდი / junk (6) | 665 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| სახლის პიცა / Homemade pizza | 4 | ჯანკ ფუდი / junk (6) | 655 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| გამომცხვარი ვაშლი ნიგვზით / Baked apples with walnuts | 4 | ჩვეულებრივი / normal (2) | 274 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ბრინჯის პუდინგი / Rice pudding | 4 | ჩვეულებრივი / normal (3) | 381 | ☐ | ☐ | ☐ | ☐ | ☐ |
+| ბანანის პური / Banana bread | 8 | ჩვეულებრივი / normal (4) | 338 | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## Corrections
 

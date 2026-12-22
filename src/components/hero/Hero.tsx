@@ -7,7 +7,6 @@ import { Component, useCallback, useEffect, useRef, useState, useSyncExternalSto
 import { formatLari } from "@/domain/money";
 import type { Lang } from "@/domain/types";
 import { t } from "@/i18n/dictionary";
-import { DemoBanner } from "../DemoBanner";
 import styles from "./Hero.module.css";
 import type { Labels } from "./Scene";
 
@@ -20,7 +19,8 @@ export interface HeroProduct {
   name: string;
   pack: string;
   store: string;
-  pay: number;
+  /** Null when no store has a price for it today. */
+  pay: number | null;
   oldPay?: number;
 }
 
@@ -31,6 +31,8 @@ interface Props {
   products: HeroProduct[];
   used: number;
   kcal: number;
+  /** How old the prices are, or that they are invented. */
+  note: ReactNode;
 }
 
 /** A phone on its side is too low for the bill and the bowl, so it gets the still version too. */
@@ -57,7 +59,7 @@ class Fallback extends Component<{ children: ReactNode; onError: () => void }, {
   }
 }
 
-export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props) {
+export function Hero({ lang, recipeId, recipeName, products, used, kcal, note }: Props) {
   const words = t(lang);
   const reduced = useSyncExternalStore(watchMotion, () => matchMedia(motionQuery).matches, () => false);
   const canDraw = useSyncExternalStore(never, hasWebGL, () => null);
@@ -73,7 +75,8 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
   const still = reduced || picture;
   const landed = still ? products.length : stage.landed;
   const building = !still && stage.building;
-  const sum = (count: number) => products.slice(0, count).reduce((total, p) => total + p.pay, 0);
+  const sum = (count: number) => products.slice(0, count).reduce((total, p) => total + (p.pay ?? 0), 0);
+  const from = products.some((p) => p.pay === null) ? `${words.from} ` : "";
   const onStage = useCallback((next: boolean, count: number) => setStage({ building: next, landed: count }), []);
 
   useEffect(() => {
@@ -120,8 +123,8 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
         <div className={styles.labels} aria-hidden>
           {products.map(({ id, name, pay, oldPay }) => (
             <span key={id} className={styles.tag} data-featured={LABELLED.has(id)} ref={(el) => { labels.current[id] = el; }}>
-              {name} <b>{formatLari(pay)}</b>
-              {oldPay && <em>−{Math.round((1 - pay / oldPay) * 100)}%</em>}
+              {name} {pay !== null && <b>{formatLari(pay)}</b>}
+              {pay !== null && oldPay && <em>−{Math.round((1 - pay / oldPay) * 100)}%</em>}
             </span>
           ))}
         </div>
@@ -131,7 +134,7 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
           <p>{words.heroText}</p>
           {!still && <button className={styles.primary} onClick={build}>{words.build}</button>}
           <dl className={styles.facts}>
-            <div><dt>{words.forTwo}</dt><dd>{formatLari(sum(products.length))}</dd></div>
+            <div><dt>{words.forTwo}</dt><dd>{from}{formatLari(sum(products.length))}</dd></div>
             <div><dt>{words.productsCount}</dt><dd>{products.length}</dd></div>
             <div><dt>{words.kcalServing}</dt><dd>≈{kcal}</dd></div>
           </dl>
@@ -145,13 +148,13 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
                 <span>{p.pack}</span>
                 <small>{p.store}</small>
                 {p.oldPay ? <s>{formatLari(p.oldPay)}</s> : <span />}
-                <b>{formatLari(p.pay)}</b>
+                <b>{p.pay === null ? "–" : formatLari(p.pay)}</b>
               </li>
             ))}
           </ul>
           <div className={styles.total}>
             <span>{words.pay}</span>
-            <strong data-testid="hero-total">{formatLari(sum(landed))}</strong>
+            <strong data-testid="hero-total">{from}{formatLari(sum(landed))}</strong>
           </div>
           <div className={styles.after} data-in={landed === products.length} inert={landed !== products.length}>
             <span>{words.used}: {formatLari(used)}. {words.heroBasics}</span>
@@ -160,7 +163,7 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
           </div>
         </div>
 
-        <div className={styles.demo}><DemoBanner lang={lang} /></div>
+        <div className={styles.demo}>{note}</div>
       </div>
     </section>
   );

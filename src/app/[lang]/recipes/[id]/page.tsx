@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DemoBanner } from "@/components/DemoBanner";
+import { PriceNote } from "@/components/PriceNote";
 import { HealthBadge } from "@/components/HealthBadge";
 import { RecipeCalculator } from "@/components/RecipeCalculator";
 import { RecipeImage } from "@/components/RecipeImage";
@@ -51,7 +51,7 @@ export default async function RecipePage({ params, searchParams }: Props) {
             </div>
             <h1>{recipe.name[lang]}</h1>
             <p>{recipe.description[lang]}</p>
-            <DemoBanner lang={lang} />
+            <PriceNote lang={lang} />
           </div>
           <div className={styles.picture}><RecipeImage recipe={recipe} lang={lang} credit /></div>
         </header>

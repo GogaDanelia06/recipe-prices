@@ -12,6 +12,9 @@ export function formatAmount(amount: number, unit: Unit, lang: Lang): string {
   return `${rounded} ${UNIT_NAMES[unit][lang]}`;
 }
 
+/** The store's own product name, for finding it on the shelf. */
+export const shopNameOf = (choice: Choice | null): string | undefined => choice?.product.shopName;
+
 export const formatCount = (count: number, lang: Lang): string =>
   `${count} ${count === 1 ? t(lang).recipeOne : t(lang).recipeMany}`;
 

@@ -35,6 +35,7 @@ export default async function DiscountsPage({ params }: Props) {
             <strong className={styles.percent}>−{percent}%</strong>
             <div className={styles.product}>
               <h2>{product.name[lang]}</h2>
+              {product.shopName && <small lang="ka">{product.shopName}</small>}
               <p><b>{formatLari(offer.price)}</b> {offer.oldPrice && <s>{formatLari(offer.oldPrice)}</s>}</p>
               <small>{stores.get(offer.storeId)}{offer.endsOn && `, ${words.until.toLowerCase()} ${formatDay(offer.endsOn)}`}</small>
             </div>

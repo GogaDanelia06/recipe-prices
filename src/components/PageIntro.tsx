@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Lang } from "@/domain/types";
-import { DemoBanner } from "./DemoBanner";
+import { PriceNote } from "./PriceNote";
 import styles from "./PageIntro.module.css";
 
 interface Props {
@@ -17,7 +17,7 @@ export const PageIntro = ({ title, text, lang, children }: Props) => (
         <h1>{title}</h1>
         <p>{text}</p>
       </div>
-      <DemoBanner lang={lang} />
+      <PriceNote lang={lang} />
     </div>
     {children}
   </header>
