@@ -52,6 +52,11 @@
 .track[data-still="true"] .receipt { top: 63%; }
 .track[data-still="true"] .facts { display: none; }
 
+/* On a low screen the bill needs the whole left side, so the price note moves onto the dark shape. */
+@media (min-width: 761px) and (max-height: 800px) {
+  .demo { left: auto; right: 20px; }
+  .demo p { background: #f5f2ea; color: var(--ink); }
+}
 @media (max-width: 1100px) {
   .receipt small { display: none; }
   .receipt li { grid-template-columns: 1fr 58px 62px; }

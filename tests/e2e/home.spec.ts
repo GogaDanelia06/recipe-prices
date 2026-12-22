@@ -117,3 +117,24 @@ test("nothing is wider than the screen", async ({ page }) => {
   await page.goto("/ka");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test("the price note never covers the link to the recipe", async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const height of [667, 720, 869]) {
+    await page.setViewportSize({ width: page.viewportSize()!.width, height });
+    await page.goto("/ka");
+    // The bill slides into place only when the dish is being built.
+    await expect(async () => {
+      await page.getByTestId("hero").evaluate((hero: HTMLElement) => scrollTo(0, hero.offsetTop + hero.offsetHeight - innerHeight));
+      await expect(page.getByRole("link", { name: "რეცეპტის ნახვა" })).toBeVisible({ timeout: 1000 });
+      await expect(page.locator('[data-building="true"]')).toBeAttached({ timeout: 1000 });
+    }).toPass({ timeout: 20_000 });
+    await page.waitForTimeout(800);
+    const apart = await page.getByTestId("hero").evaluate((hero) => {
+      const link = hero.querySelector('a[href$="chicken-rice-bowl"]')!.getBoundingClientRect();
+      const note = [...hero.querySelectorAll("p")].at(-1)!.getBoundingClientRect();
+      return link.bottom <= note.top || link.top >= note.bottom || link.right <= note.left || link.left >= note.right;
+    });
+    expect(apart, `at height ${height}`).toBe(true);
+  }
+});

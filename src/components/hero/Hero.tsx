@@ -76,7 +76,7 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal, note }:
   const landed = still ? products.length : stage.landed;
   const building = !still && stage.building;
   const sum = (count: number) => products.slice(0, count).reduce((total, p) => total + (p.pay ?? 0), 0);
-  const from = products.some((p) => p.pay === null) ? `${words.from} ` : "";
+  const from = products.some((p) => p.pay === null) ? words.from : "";
   const onStage = useCallback((next: boolean, count: number) => setStage({ building: next, landed: count }), []);
 
   useEffect(() => {
@@ -134,7 +134,7 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal, note }:
           <p>{words.heroText}</p>
           {!still && <button className={styles.primary} onClick={build}>{words.build}</button>}
           <dl className={styles.facts}>
-            <div><dt>{words.forTwo}</dt><dd>{from}{formatLari(sum(products.length))}</dd></div>
+            <div><dt>{words.forTwo}</dt><dd>{from && `${from} `}{formatLari(sum(products.length))}</dd></div>
             <div><dt>{words.productsCount}</dt><dd>{products.length}</dd></div>
             <div><dt>{words.kcalServing}</dt><dd>≈{kcal}</dd></div>
           </dl>
@@ -153,8 +153,8 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal, note }:
             ))}
           </ul>
           <div className={styles.total}>
-            <span>{words.pay}</span>
-            <strong data-testid="hero-total">{from}{formatLari(sum(landed))}</strong>
+            <span>{words.pay}{from && `, ${words.from}`}</span>
+            <strong data-testid="hero-total">{formatLari(sum(landed))}</strong>
           </div>
           <div className={styles.after} data-in={landed === products.length} inert={landed !== products.length}>
             <span>{words.used}: {formatLari(used)}. {words.heroBasics}</span>
