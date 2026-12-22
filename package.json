@@ -11,7 +11,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "prices": "node scripts/prices/collect.mjs && node scripts/prices/publish.mjs",
+    "prices": "node scripts/prices/collect.mjs; node scripts/prices/publish.mjs",
     "prices:publish": "node scripts/prices/publish.mjs",
     "fonts": "node scripts/fonts.mjs"
   },

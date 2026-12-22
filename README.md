@@ -32,7 +32,7 @@ Run `npm run e2e` with nothing else heavy running: the test browser draws the 3D
 npm run prices
 ```
 
-It takes about 5 minutes: one request every 1.5 seconds per store. Run it once a day. A price older than 7 days is no longer used, so without updates recipes lose their prices.
+It takes about 5 minutes: one request every 1.5 seconds per store. A scheduled task in the Claude app, `sadili-daily-prices`, runs it every morning while the app is open. A price older than 7 days is no longer used, so without updates recipes lose their prices.
 
 - `scripts/prices/collect.mjs` saves each store's list to `data/collected/` (not in git). A store that fails keeps its last list.
 - `scripts/prices/publish.mjs` puts the linked products on the site, in `src/data/real/prices.json`. Lines starting with `CHECK` need a person: the product was renamed or its price moved by more than 70%, so its last price was kept.
