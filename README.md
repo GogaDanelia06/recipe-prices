@@ -32,7 +32,7 @@ Run `npm run e2e` with nothing else heavy running: the test browser draws the 3D
 2. If it needs a new ingredient, add that to `src/data/ingredients.ts` with nutrition per 100 g and the source. Give it a price in `src/data/products.ts`, or its cost shows as "from".
 3. Run `npm test`. It checks names, amounts, languages and nutrition, and says what is missing.
 
-New recipes are drafts. After the owner approves one in `docs/recipe-review.md`, set its `status` to `"approved"`. `SHOW_DRAFTS` in `src/data/index.ts` must be `false` before the site goes public.
+New recipes are drafts. After the owner approves one in `docs/recipe-review.md`, add `approved: true` to it. `SHOW_DRAFTS` in `src/data/index.ts` must be `false` before the site goes public.
 
 ## Change a demo price
 
