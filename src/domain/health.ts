@@ -3,9 +3,9 @@ import type { Ingredient, Nutrition, Recipe } from "./types";
 export type HealthLabel = "healthy" | "normal" | "junk";
 
 export interface HealthReason {
-  id: "fat" | "saturated" | "sugar" | "salt" | "calories" | "protein";
+  id: "fat" | "saturated" | "sugar" | "salt" | "calories" | "protein" | "plants" | "fried";
   points: number;
-  /** Amount per serving: grams, or kcal for calories. */
+  /** Amount per serving: grams, kcal for calories, or percent of the dish for plants. */
   value: number;
 }
 
@@ -30,9 +30,20 @@ const MANY_CALORIES = 800;
 const PROTEIN_SHARE = 0.2;
 const KCAL_PER_PROTEIN_GRAM = 4;
 
-const labelFor = (points: number): HealthLabel => (points <= 2 ? "healthy" : points <= 5 ? "normal" : "junk");
+const PLANT_SHARE = 0.5;
 
-export function healthFromTotals(per100: Nutrition, perServing: Nutrition, servingGrams: number): Health {
+interface Traits {
+  /** Share of the dish's weight that is vegetables, fruit or beans. */
+  plantShare?: number;
+  deepFried?: boolean;
+}
+
+function labelFor(points: number, highSugar: boolean): HealthLabel {
+  if (points >= 6) return "junk";
+  return points <= 2 && !highSugar ? "healthy" : "normal";
+}
+
+export function healthFromTotals(per100: Nutrition, perServing: Nutrition, servingGrams: number, { plantShare = 0, deepFried = false }: Traits = {}): Health {
   const reasons: HealthReason[] = NUTRIENTS.map((id) => {
     const { low, high, serving } = LIMITS[id];
     const tooMuch = per100[id] > high || (servingGrams > BIG_SERVING_GRAMS && perServing[id] > serving);
@@ -42,9 +53,12 @@ export function healthFromTotals(per100: Nutrition, perServing: Nutrition, servi
   reasons.push(
     { id: "calories", points: perServing.kcal > MANY_CALORIES ? 1 : 0, value: perServing.kcal },
     { id: "protein", points: richInProtein ? -1 : 0, value: perServing.protein },
+    { id: "plants", points: plantShare >= PLANT_SHARE ? -1 : 0, value: Math.round(plantShare * 100) },
+    { id: "fried", points: deepFried ? 2 : 0, value: perServing.fat },
   );
+  const highSugar = reasons.some((r) => r.id === "sugar" && r.points === 2);
   const points = reasons.reduce((sum, reason) => sum + reason.points, 0);
-  return { label: labelFor(points), points, perServing, per100, reasons: reasons.filter((r) => r.points !== 0) };
+  return { label: labelFor(points, highSugar), points, perServing, per100, reasons: reasons.filter((r) => r.points !== 0) };
 }
 
 const scale = (n: Nutrition, by: number): Nutrition => ({
@@ -60,12 +74,20 @@ export function healthOf(recipe: Recipe, ingredients: Ingredient[]): Health {
   const known = new Map(ingredients.map((i) => [i.id, i]));
   let total: Nutrition = { kcal: 0, protein: 0, fat: 0, saturated: 0, sugar: 0, salt: 0 };
   let grams = 0;
+  let plantGrams = 0;
+  let deepFried = false;
   for (const { ingredientId, amount, optional, eatenShare = 1 } of recipe.ingredients) {
     const ingredient = known.get(ingredientId);
     if (!ingredient || ingredient.water || optional) continue;
     const eaten = amount * ingredient.gramsPerUnit * eatenShare;
     grams += eaten;
+    if (ingredient.plant) plantGrams += eaten;
+    // A liquid that is only partly eaten is frying oil; for solids it is bones.
+    if (ingredient.unit === "ml" && eatenShare < 1) deepFried = true;
     total = add(total, scale(ingredient.nutrition, eaten / 100));
   }
-  return healthFromTotals(scale(total, grams ? 100 / grams : 0), scale(total, 1 / recipe.servings), grams / recipe.servings);
+  return healthFromTotals(scale(total, grams ? 100 / grams : 0), scale(total, 1 / recipe.servings), grams / recipe.servings, {
+    plantShare: grams ? plantGrams / grams : 0,
+    deepFried,
+  });
 }

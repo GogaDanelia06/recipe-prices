@@ -65,3 +65,27 @@ describe("healthOf", () => {
     expect(of(meat).reasons.map((r) => [r.id, r.points])).toEqual([["fat", 1], ["saturated", 2], ["protein", -1]]);
   });
 });
+
+describe("rules added after checking the 30 recipes", () => {
+  const foods = [
+    ingredient("tomato", { plant: true, nutrition: { kcal: 20, protein: 1, fat: 0, saturated: 0, sugar: 3, salt: 0 } }),
+    ingredient("cheese", { nutrition: { kcal: 260, protein: 14, fat: 21, saturated: 13, sugar: 0, salt: 2.8 } }),
+    ingredient("potato", { nutrition: { kcal: 77, protein: 2, fat: 0, saturated: 0, sugar: 1, salt: 0 } }),
+    ingredient("oil", { unit: "ml", gramsPerUnit: 0.9, basic: true, nutrition: { kcal: 900, protein: 0, fat: 100, saturated: 10, sugar: 0, salt: 0 } }),
+    ingredient("fish", { nutrition: { kcal: 140, protein: 20, fat: 6, saturated: 1, sugar: 0, salt: 0.1 } }),
+  ];
+  const reasons = (...ingredients: { ingredientId: string; amount: number; eatenShare?: number }[]) =>
+    healthOf(makeRecipe({ ingredients }), foods).reasons.map((r) => [r.id, r.points]);
+
+  it("takes a point off when half the dish is vegetables, fruit or beans", () => {
+    expect(reasons({ ingredientId: "tomato", amount: 100 }, { ingredientId: "cheese", amount: 100 })).toContainEqual(["plants", -1]);
+    expect(reasons({ ingredientId: "tomato", amount: 99 }, { ingredientId: "cheese", amount: 101 })).not.toContainEqual(["plants", -1]);
+  });
+  it("adds two points for deep frying, but not for fish bones", () => {
+    expect(reasons({ ingredientId: "potato", amount: 600 }, { ingredientId: "oil", amount: 700, eatenShare: 0.08 })).toContainEqual(["fried", 2]);
+    expect(reasons({ ingredientId: "fish", amount: 700, eatenShare: 0.55 }).map(([id]) => id)).not.toContain("fried");
+  });
+  it("never calls a high-sugar dish healthy", () => {
+    expect(healthFromTotals({ ...plain, sugar: 23 }, plain, 100)).toMatchObject({ points: 2, label: "normal" });
+  });
+});

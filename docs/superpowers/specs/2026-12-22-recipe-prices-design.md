@@ -128,6 +128,11 @@ For a serving over 100 g, a nutrient also gets 2 points if one serving has over 
 
 - Add 1 point if a serving has over 800 kcal.
 - Subtract 1 point if protein gives at least 20% of the calories.
+- Subtract 1 point if vegetables, fruit, beans or fresh herbs are at least half of the weight. Potatoes and juice do not count.
+- Add 2 points if the dish is deep fried.
+- A dish with 2 points for sugar is never called healthy.
+
+The last three rules were added after checking the 30 recipes: without them Greek salad was junk, home fries were normal and pelamushi was healthy.
 
 | Points | Label |
 |---|---|

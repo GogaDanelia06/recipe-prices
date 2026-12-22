@@ -29,6 +29,8 @@ export interface Ingredient {
   /** Left out of the price when a recipe uses only a little of it. */
   basic: boolean;
   water?: true;
+  /** Vegetable, fruit, bean or fresh herb. Potatoes and juice do not count. */
+  plant?: true;
 }
 
 export interface RecipeIngredient {
