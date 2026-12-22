@@ -6,9 +6,6 @@
 .starts a:hover { background: var(--panel); }
 .starts b { font-size: clamp(21px, 1.9vw, 30px); line-height: 1.25; }
 .starts span { color: var(--soft); }
-.cheapest > h2, .cheapest > p { padding: 0 clamp(12px, 5vw, 90px); }
+.cheapest > h2, .cheapest > p { padding: 0 var(--inset); }
 .cheapest > p { margin-top: 10px; color: var(--soft); }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
-@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .starts a { grid-template-columns: 1fr; padding: 20px 18px; } }
-@media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }

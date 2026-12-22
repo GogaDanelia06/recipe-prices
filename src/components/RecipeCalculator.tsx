@@ -3,13 +3,11 @@
 import { useState } from "react";
 import { costOf, needsFor, type CostLine } from "@/domain/cost";
 import { formatLari } from "@/domain/money";
+import { MAX_SERVINGS, MIN_SERVINGS } from "@/domain/servings";
 import type { Catalog, Lang, Recipe } from "@/domain/types";
 import { t } from "@/i18n/dictionary";
 import { formatAmount, formatDay } from "@/i18n/format";
 import styles from "./RecipeCalculator.module.css";
-
-const MIN_SERVINGS = 1;
-const MAX_SERVINGS = 12;
 
 interface Props {
   recipe: Recipe;
@@ -17,12 +15,14 @@ interface Props {
   /** The server's date, so the browser's clock cannot change which offers are valid. */
   today: string;
   lang: Lang;
+  startServings: number;
+  startOwned: string[];
 }
 
-export function RecipeCalculator({ recipe, catalog, today, lang }: Props) {
+export function RecipeCalculator({ recipe, catalog, today, lang, startServings, startOwned }: Props) {
   const words = t(lang);
-  const [servings, setServings] = useState(2);
-  const [owned, setOwned] = useState<ReadonlySet<string>>(new Set());
+  const [servings, setServings] = useState(startServings);
+  const [owned, setOwned] = useState<ReadonlySet<string>>(new Set(startOwned));
   const [includeBasics, setIncludeBasics] = useState(false);
 
   const cost = costOf(needsFor(recipe, servings, catalog, owned), catalog, today, includeBasics);

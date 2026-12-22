@@ -7,6 +7,8 @@ import { RecipeImage } from "@/components/RecipeImage";
 import { catalogFor, getCatalog, getRecipe } from "@/data";
 import { healthOf } from "@/domain/health";
 import { tbilisiDate } from "@/domain/offers";
+import { readServings } from "@/domain/servings";
+import { readIds } from "@/domain/query";
 import { t } from "@/i18n/dictionary";
 import { reasonText } from "@/i18n/format";
 import { langFrom } from "@/i18n/lang";
@@ -26,8 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: recipe.name[lang], description: recipe.description[lang] };
 }
 
-export default async function RecipePage({ params }: Props) {
+export default async function RecipePage({ params, searchParams }: Props) {
   const { lang, recipe } = await load(params);
+  const query = await searchParams;
   const words = t(lang);
   const catalog = catalogFor(await getCatalog(), recipe.ingredients.map((i) => i.ingredientId));
   const health = healthOf(recipe, catalog.ingredients);
@@ -54,7 +57,8 @@ export default async function RecipePage({ params }: Props) {
         </header>
 
         <div className={styles.columns}>
-          <RecipeCalculator recipe={recipe} catalog={catalog} today={tbilisiDate(new Date())} lang={lang} />
+          <RecipeCalculator recipe={recipe} catalog={catalog} today={tbilisiDate(new Date())} lang={lang}
+            startServings={readServings(query.servings)} startOwned={readIds(query.have, recipe.ingredients.map((i) => i.ingredientId))} />
           <div className={styles.side}>
             <section className={styles.method}>
               <h2>{words.method}</h2>

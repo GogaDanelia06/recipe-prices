@@ -1,5 +1,6 @@
 import type { HealthReason } from "@/domain/health";
 import type { Lang, Text, Unit } from "@/domain/types";
+import { t } from "./dictionary";
 
 const UNIT_NAMES: Record<Unit, Text> = { g: { ka: "გ", en: "g" }, ml: { ka: "მლ", en: "ml" }, pc: { ka: "ც", en: "pc" } };
 
@@ -8,6 +9,11 @@ export function formatAmount(amount: number, unit: Unit, lang: Lang): string {
   const rounded = unit === "pc" ? Math.round(amount * 100) / 100 : amount < 10 ? Math.round(amount * 10) / 10 : Math.round(amount);
   return `${rounded} ${UNIT_NAMES[unit][lang]}`;
 }
+
+export const formatCount = (count: number, lang: Lang): string =>
+  `${count} ${count === 1 ? t(lang).recipeOne : t(lang).recipeMany}`;
+
+export const shortText = (amount: string, lang: Lang): string => (lang === "ka" ? `აკლია ${amount}` : `${amount} more`);
 
 export const formatDay = (day: string): string => day.split("-").reverse().join(".");
 

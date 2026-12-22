@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Hero, type HeroProduct } from "@/components/hero/Hero";
-import { RecipeCard } from "@/components/RecipeCard";
+import { RecipeGrid } from "@/components/RecipeGrid";
 import { getCatalog, getRecipe, getRecipes } from "@/data";
-import { CARD_SERVINGS, isComplete, sortRecipes, summarize } from "@/domain/discover";
+import { isComplete, sortRecipes, summarize } from "@/domain/discover";
 import { tbilisiDate } from "@/domain/offers";
 import { t } from "@/i18n/dictionary";
 import { langFrom } from "@/i18n/lang";
@@ -19,7 +19,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const [catalog, recipes, heroRecipe] = await Promise.all([getCatalog(), getRecipes(), getRecipe(HERO_RECIPE)]);
   if (!heroRecipe) notFound();
 
-  const [hero] = summarize([heroRecipe], catalog, today, CARD_SERVINGS);
+  const [hero] = summarize([heroRecipe], catalog, today);
   const cheapest = sortRecipes(summarize(recipes, catalog, today).filter(isComplete), "cheapest").slice(0, CHEAPEST_SHOWN);
   const storeName = (id: string) => catalog.stores.find((s) => s.id === id)?.name[lang] ?? "";
   const products: HeroProduct[] = (hero?.cost.lines ?? []).flatMap(({ need, choice }) => {
@@ -56,7 +56,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section className={styles.cheapest} aria-labelledby="cheapest">
         <h2 id="cheapest">{words.cheapestToday}</h2>
         <p>{words.cheapestNote}</p>
-        <div className={styles.grid}>{cheapest.map((s) => <RecipeCard key={s.recipe.id} summary={s} lang={lang} />)}</div>
+        <RecipeGrid cards={cheapest.map((summary) => ({ summary }))} lang={lang} />
       </section>
     </>
   );
