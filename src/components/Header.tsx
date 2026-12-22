@@ -5,7 +5,6 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/domain/types";
 import { t } from "@/i18n/dictionary";
-import { formatCount } from "@/i18n/format";
 import styles from "./Header.module.css";
 import { useShoppingList } from "./useShoppingList";
 
@@ -46,9 +45,8 @@ export function Header({ lang }: { lang: Lang }) {
           <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>
         ))}
       </nav>
-      <Link className={styles.list} href={`/${lang}/list`} aria-current={pathname === `/${lang}/list` ? "page" : undefined}
-        aria-label={count > 0 ? `${words.listTitle}: ${formatCount(count, lang)}` : words.listTitle}>
-        {words.list}{count > 0 && <b>{count}</b>}
+      <Link className={styles.list} href={`/${lang}/list`} aria-current={pathname === `/${lang}/list` ? "page" : undefined}>
+        {words.list}{count > 0 && <b>{count}<span className={styles.spoken}> {count === 1 ? words.recipeOne : words.recipeMany}</span></b>}
       </Link>
       <Link className={styles.lang} href={`/${other.lang}${pathname.slice(3)}${query && `?${query}`}`} lang={other.lang} hrefLang={other.lang}>
         {other.name}

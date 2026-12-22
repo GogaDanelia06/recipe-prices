@@ -15,7 +15,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--page); color: var(--ink); font: 400 17px/1.55 "FiraGO", sans-serif;
+  background: var(--page); color: var(--ink); font: 400 17px/1.55 var(--font), sans-serif;
   -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
 }
 main { display: block; padding: calc(var(--bar) + var(--bar-top) * 2) var(--gap) 64px; }

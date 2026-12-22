@@ -22,7 +22,7 @@ async function add(page: Page, id: string) {
 }
 
 async function openList(page: Page) {
-  await page.getByRole("banner").getByRole("link", { name: /^Shopping list/ }).click();
+  await page.getByRole("banner").getByRole("link", { name: /^List/ }).click();
   await expect(page).toHaveURL(/\/en\/list$/);
 }
 const total = (page: Page) => page.getByTestId("list-total");
@@ -55,7 +55,7 @@ test("combines two recipes by store and survives a reload", async ({ page }) => 
   const groups = groupByStore(cost);
   await page.reload();
   await expect(page.getByTestId("list-recipe")).toHaveCount(2);
-  await expect(page.getByRole("banner").getByRole("link", { name: "Shopping list: 2 recipes" })).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("link", { name: /^List ?2 recipes$/ })).toBeVisible();
   await expect(page.getByTestId("store")).toHaveCount(groups.length);
   await expect(page.getByTestId("store").first()).toContainText(formatLari(groups[0]!.pay));
   await expect(page.getByTestId("store-count")).toContainText(`${groups.length} stores`);
