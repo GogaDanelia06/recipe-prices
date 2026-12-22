@@ -22,8 +22,10 @@ test("the headline does not wait for the 3D scene", async ({ browser }) => {
 });
 
 test("building the dish ends on its real price and can be replayed", async ({ page }) => {
+  // The test browser draws 3D on the processor, which is slow while other tests run.
+  test.setTimeout(60_000);
   await page.goto("/en");
-  await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.locator("canvas")).toBeVisible({ timeout: 20_000 });
   await page.getByRole("button", { name: "Build this dish" }).click();
   await expect(page.getByTestId("hero-total")).toHaveText(await bowlTotal(), { timeout: 20_000 });
   await expect(page.getByRole("link", { name: "Open the recipe" })).toHaveAttribute("href", "/en/recipes/chicken-rice-bowl");
