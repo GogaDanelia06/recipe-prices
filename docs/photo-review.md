@@ -28,6 +28,11 @@ Open each link, then tick the photos you want. Originals total about 44 MB; the 
 | [ ] | ფელამუში / Pelamushi | [Пеламуши.jpg](https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%BB%D0%B0%D0%BC%D1%83%D1%88%D0%B8.jpg) | Apr1 | CC BY-SA 4.0 | 0.1 MB |
 | [ ] | ვაშლის ღვეზელი / Apple pie | [Apple Pie 1 2013-07-26.jpg](https://commons.wikimedia.org/wiki/File:Apple_Pie_1_2013-07-26.jpg) | FASTILY | CC BY-SA 3.0 | 1.9 MB |
 
+Two are close but not exact:
+
+- **Tuna and bean salad:** the photo has corn and red beans; our recipe uses white beans and no corn.
+- **Ostri:** the photographer calls the dish chashushuli, which is very similar.
+
 ## Dishes that keep the drawing
 
 I found no free photo that clearly shows these dishes as our recipes make them:
