@@ -20,9 +20,15 @@ export interface SceneProps {
   track: RefObject<HTMLElement | null>;
   labels: Labels;
   still: boolean;
+  /** Where the bill ends, in pixels from the top. Phones put the bowl below it. */
+  floor: number;
   visible: boolean;
   onStage: (building: boolean, landed: number) => void;
 }
+
+const BOWL_WIDTH = 4.2;
+/** Room for the demo label under the bowl, in pixels. */
+const PHONE_FOOTER = 52;
 
 const position = new THREE.Vector3();
 const start = new THREE.Vector3();
@@ -41,8 +47,9 @@ function readScroll(track: HTMLElement | null) {
   return THREE.MathUtils.clamp(-box.top / Math.max(1, box.height - window.innerHeight), 0, 1);
 }
 
-function World({ track, labels, still, onStage }: Omit<SceneProps, "visible">) {
+function World({ track, labels, still, floor, onStage }: Omit<SceneProps, "visible">) {
   const { width, height } = useThree((s) => s.size);
+  const invalidate = useThree((s) => s.invalidate);
   const phone = width < 760;
   const viewHeight = 2 * CAMERA_Z * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
   const viewWidth = (viewHeight * width) / height;
@@ -59,10 +66,14 @@ function World({ track, labels, still, onStage }: Omit<SceneProps, "visible">) {
   }, [phone]);
 
   const layout = useMemo(() => {
-    const size = phone ? Math.min(0.66, (viewWidth * 0.76) / 4.2) : Math.min(1, (viewWidth * 0.3) / 4.2);
-    const [x, y] = phone ? [0.5, 0.75] : [0.735, 0.53];
+    const free = (height - PHONE_FOOTER - floor) / height;
+    const size = phone ? Math.min(0.66, (viewWidth * 0.76) / BOWL_WIDTH, (viewHeight * free) / BOWL_WIDTH) : Math.min(1, (viewWidth * 0.3) / BOWL_WIDTH);
+    const [x, y] = phone ? [0.5, floor / height + free / 2] : [0.735, 0.53];
     return { size, bowl: new THREE.Vector3((x - 0.5) * viewWidth, (0.5 - y) * viewHeight, 0) };
-  }, [phone, viewWidth, viewHeight]);
+  }, [phone, height, floor, viewWidth, viewHeight]);
+
+  // The still version draws only on demand, so a new layout has to ask for a frame.
+  useEffect(() => invalidate(), [invalidate, layout]);
 
   const root = useRef<THREE.Group>(null);
   const scroll = useRef(still ? 1 : 0);

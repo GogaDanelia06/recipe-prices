@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { discountedProducts, filterRecipes, fromHome, sortRecipes, summarize, withinBudget } from "./discover";
-import { makeCatalog, makeRecipe, offer, TODAY } from "./fixtures";
+import { makeCatalog, makeRecipe, offer, product, TODAY } from "./fixtures";
 
 const recipes = [
   makeRecipe({ id: "dear", ingredients: [{ ingredientId: "chicken", amount: 900 }], minutes: 5 }),
@@ -62,11 +62,19 @@ describe("discountedProducts", () => {
   const chicken = makeRecipe({ id: "chicken" });
   const withOffers = (...offers: ReturnType<typeof offer>[]) => ({ ...makeCatalog(), offers });
   const found = (catalog: ReturnType<typeof makeCatalog>, list = [eggs, chicken]) =>
-    discountedProducts(list, catalog, TODAY).map((d) => [d.product.id, d.percent, d.recipes.map((r) => r.id)]);
+    discountedProducts(list, catalog, TODAY).map((d) => [d.product.id, d.percent, d.recipes.map((r) => r.recipe.id)]);
 
   it("sorts by percent and names the recipes", () => {
     expect(found(withOffers(offer("egg-1", 45, { oldPrice: 50 }), offer("chicken-500", 400, { oldPrice: 800 }))))
       .toEqual([["chicken-500", 50, ["chicken"]], ["egg-1", 10, ["eggs"]]]);
+  });
+  it("links with the servings at which the discounted pack is the one to buy", () => {
+    const catalog = withOffers(offer("egg-1", 45), offer("egg-10", 200, { oldPrice: 400 }));
+    catalog.products.push(product("egg-10", 10, { unit: "pc" }));
+    catalog.matches.push({ productId: "egg-10", ingredientId: "egg", status: "approved" });
+    expect(discountedProducts([eggs], catalog, TODAY)[0]?.recipes).toEqual([{ recipe: eggs, servings: 5 }]);
+    const oneEgg = { ...eggs, ingredients: [{ ingredientId: "egg", amount: 0.5 }] };
+    expect(discountedProducts([oneEgg], catalog, TODAY)).toEqual([]);
   });
   it("shows a product once, with its biggest discount", () => {
     const [best, ...rest] = discountedProducts([chicken], withOffers(offer("chicken-500", 500, { oldPrice: 600 }), offer("chicken-500", 400, { oldPrice: 800, storeId: "b" })), TODAY);

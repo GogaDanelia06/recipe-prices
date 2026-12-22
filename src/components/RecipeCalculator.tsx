@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { costOf, needsFor, type CostLine } from "@/domain/cost";
+import { costOf, needsFor, waterFor, type CostLine } from "@/domain/cost";
 import { formatLari } from "@/domain/money";
 import { MAX_SERVINGS, MIN_SERVINGS } from "@/domain/servings";
 import type { Catalog, Lang, Recipe } from "@/domain/types";
 import { t } from "@/i18n/dictionary";
-import { formatAmount, formatDay, packText } from "@/i18n/format";
+import { formatAmount, formatDay, methodSize, packText } from "@/i18n/format";
 import { AddToList } from "./AddToList";
 import { OldPrice } from "./OldPrice";
 import styles from "./RecipeCalculator.module.css";
@@ -35,6 +35,9 @@ export function RecipeCalculator({ recipe, catalog, today, lang, startServings, 
   const basics = cost.lines.filter((l) => l.need.kind === "basic");
   const toBuy = cost.lines.filter((l) => l.need.kind !== "basic");
 
+  const water = waterFor(recipe, servings, catalog);
+  const waterName = catalog.ingredients.find((i) => i.water)?.name[lang];
+
   // The oldest date is shown, so no price looks fresher than it is.
   const seenOn = cost.lines.flatMap(({ choice }) => choice?.offer.seenOn ?? []).sort()[0];
 
@@ -58,6 +61,9 @@ export function RecipeCalculator({ recipe, catalog, today, lang, startServings, 
         </div>
       </div>
 
+      {servings !== recipe.servings && (
+        <button className={styles.size} onClick={() => setServings(recipe.servings)}>{methodSize(recipe.servings, lang)}</button>
+      )}
       <p className={styles.hint}>{words.tickHint}</p>
       <ul className={styles.lines}>
         {toBuy.map((line) => {
@@ -84,6 +90,12 @@ export function RecipeCalculator({ recipe, catalog, today, lang, startServings, 
             </li>
           );
         })}
+        {water > 0 && (
+          <li data-testid="line-water" data-free>
+            <span className={styles.have} />
+            <div className={styles.food}><b>{waterName}</b> <span>{formatAmount(water, "ml", lang)}</span><small>{words.notInPrice}</small></div>
+          </li>
+        )}
       </ul>
 
       {basics.length > 0 && (
@@ -102,7 +114,7 @@ export function RecipeCalculator({ recipe, catalog, today, lang, startServings, 
         <strong data-testid="pay-total">{cost.missing.length > 0 && `${words.from} `}{formatLari(cost.pay)}</strong>
       </div>
       <p className={styles.used} data-testid="used-total">{words.used}: <b>{formatLari(cost.used)}</b>. {words.whyMore}</p>
-      <AddToList lang={lang} entry={{ recipeId: recipe.id, servings, owned: [...owned] }} ingredientIds={recipe.ingredients.map((i) => i.ingredientId)} />
+      <AddToList lang={lang} entry={{ recipeId: recipe.id, servings, owned: [...owned] }} neededIds={cost.lines.filter((l) => l.need.kind !== "optional").map((l) => l.need.ingredientId)} />
       {seenOn && <p className={styles.seen}>{words.priceSeen} {formatDay(seenOn)}</p>}
     </section>
   );

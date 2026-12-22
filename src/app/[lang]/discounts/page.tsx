@@ -6,8 +6,9 @@ import { getCatalog, getRecipes } from "@/data";
 import { discountedProducts } from "@/domain/discover";
 import { formatLari } from "@/domain/money";
 import { tbilisiDate } from "@/domain/offers";
+import { DEFAULT_SERVINGS } from "@/domain/servings";
 import { t } from "@/i18n/dictionary";
-import { formatDay } from "@/i18n/format";
+import { formatDay, formatServings } from "@/i18n/format";
 import { langFrom } from "@/i18n/lang";
 import styles from "./page.module.css";
 
@@ -39,7 +40,13 @@ export default async function DiscountsPage({ params }: Props) {
             </div>
             <div className={styles.recipes}>
               <h3>{words.cookWith}</h3>
-              <ul>{using.map((r) => <li key={r.id}><Link href={`/${lang}/recipes/${r.id}`}>{r.name[lang]}</Link></li>)}</ul>
+              <ul>{using.map(({ recipe, servings }) => (
+                <li key={recipe.id}>
+                  <Link href={`/${lang}/recipes/${recipe.id}?servings=${servings}`}>
+                    {recipe.name[lang]}{servings !== DEFAULT_SERVINGS && `, ${formatServings(servings, lang)}`}
+                  </Link>
+                </li>
+              ))}</ul>
             </div>
           </li>
         ))}

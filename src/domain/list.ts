@@ -82,10 +82,10 @@ export function groupByStore(cost: Cost): StoreGroup[] {
   return [...groups.values()].sort((a, b) => a.storeId.localeCompare(b.storeId));
 }
 
-/** A recipe is listed once. Food it needs comes back even if it was ticked or removed before. */
-export function addRecipe(list: SavedList, entry: SavedRecipe, ingredientIds: string[]): SavedList {
+/** A recipe is listed once. Food it has to buy comes back even if it was ticked or removed before. */
+export function addRecipe(list: SavedList, entry: SavedRecipe, neededIds: string[]): SavedList {
   const known = list.recipes.some((r) => r.recipeId === entry.recipeId);
-  const others = (ids: string[]) => ids.filter((id) => !ingredientIds.includes(id));
+  const others = (ids: string[]) => ids.filter((id) => !neededIds.includes(id) || entry.owned.includes(id));
   return {
     version: 1,
     recipes: known ? list.recipes.map((r) => (r.recipeId === entry.recipeId ? entry : r)) : [...list.recipes, entry],

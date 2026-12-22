@@ -10,6 +10,7 @@
 .method, .health { padding: clamp(22px, 3vw, 48px); border-radius: 36px; }
 .method { background: var(--ink); color: #fff; }
 .method h2, .health h2 { font-size: clamp(24px, 2.2vw, 34px); }
+.method p { margin-top: 8px; color: #cfcabd; }
 .method ol { counter-reset: step; margin-top: 20px; }
 .method li { position: relative; counter-increment: step; padding: 0 0 20px 44px; }
 .method li:last-child { padding-bottom: 0; }

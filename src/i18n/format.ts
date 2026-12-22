@@ -26,6 +26,12 @@ export function packText({ product, offer, packs }: Choice, lang: Lang): string 
 export const formatServings = (count: number, lang: Lang): string =>
   lang === "ka" ? `${count} ულუფა` : `${count} ${count === 1 ? "serving" : "servings"}`;
 
+export const methodFor = (count: number, lang: Lang): string =>
+  lang === "ka" ? `ნაბიჯები და დრო ${formatServings(count, lang)}ზეა გათვლილი.` : `The steps and times are for ${formatServings(count, lang)}.`;
+
+export const methodSize = (count: number, lang: Lang): string =>
+  lang === "ka" ? `აირჩიე ${formatServings(count, lang)}, როგორც მომზადების აღწერაშია` : `Change to ${formatServings(count, lang)}, as in the method`;
+
 export const payAtStores = (count: number, lang: Lang): string =>
   lang === "ka" ? `${count} მაღაზიაში გადაიხდი` : `You pay at ${count} ${count === 1 ? "store" : "stores"}`;
 

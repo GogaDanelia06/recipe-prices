@@ -86,6 +86,24 @@ test("loose food shows its price per kilo and the price date appears once", asyn
   await expect(page.getByText(/Prices seen on \d\d\.\d\d\.\d{4}/)).toHaveCount(1);
 });
 
+test("says how much water to use, at no cost", async ({ page }) => {
+  await page.goto(BOWL);
+  await expect(page.getByTestId("line-water")).toContainText("300 ml");
+  await page.getByRole("button", { name: "More servings" }).click();
+  await expect(page.getByTestId("line-water")).toContainText("450 ml");
+  await expect(page.getByTestId("line-water")).not.toContainText("₾");
+});
+
+test("says how many servings the method is for and can switch to them", async ({ page }) => {
+  await page.goto("/en/recipes/apple-pie");
+  await expect(page.getByText("The steps and times are for 8 servings.")).toBeVisible();
+  const whole = page.getByRole("button", { name: "Change to 8 servings, as in the method" });
+  await whole.click();
+  await expect(page.getByTestId("servings")).toHaveText("8");
+  await expect(page.getByTestId("line-flour")).toContainText("300 g");
+  await expect(whole).toHaveCount(0);
+});
+
 test("servings stay between 1 and 12", async ({ page }) => {
   await page.goto(BOWL);
   const less = page.getByRole("button", { name: "Fewer servings" });

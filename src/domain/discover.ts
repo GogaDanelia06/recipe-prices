@@ -1,7 +1,7 @@
-import { costOf, needsFor, type Cost } from "./cost";
+import { chooseProduct, costOf, needsFor, type Cost } from "./cost";
 import { healthOf, type Health, type HealthLabel } from "./health";
 import { isValidOffer } from "./offers";
-import { DEFAULT_SERVINGS } from "./servings";
+import { DEFAULT_SERVINGS, MAX_SERVINGS } from "./servings";
 import type { Catalog, Meal, Offer, Product, Recipe } from "./types";
 
 const CLOSEST_SHOWN = 3;
@@ -27,7 +27,8 @@ export interface Discount {
   product: Product;
   offer: Offer;
   percent: number;
-  recipes: Recipe[];
+  /** The servings at which this offer is the cheapest one to buy. */
+  recipes: { recipe: Recipe; servings: number }[];
 }
 
 export function summarize(recipes: Recipe[], catalog: Catalog, today: string, servings = DEFAULT_SERVINGS): RecipeSummary[] {
@@ -69,9 +70,21 @@ export function withinBudget(all: RecipeSummary[], budget: number): { fits: Reci
 export const boughtIds = (recipe: Recipe, catalog: Catalog): string[] =>
   needsFor(recipe, recipe.servings, catalog).filter((need) => need.kind === "buy").map((need) => need.ingredientId);
 
+/** The smallest size, from the usual one up, at which a recipe buys exactly this offer. */
+function servingsBuying(recipe: Recipe, { productId, storeId }: Offer, ids: ReadonlySet<string>, catalog: Catalog, today: string): number | null {
+  for (let servings = DEFAULT_SERVINGS; servings <= MAX_SERVINGS; servings++) {
+    const buys = needsFor(recipe, servings, catalog).some(({ kind, ingredientId, amount }) => {
+      if (kind !== "buy" || !ids.has(ingredientId)) return false;
+      const offer = chooseProduct(ingredientId, amount, catalog, today)?.offer;
+      return offer?.productId === productId && offer.storeId === storeId;
+    });
+    if (buys) return servings;
+  }
+  return null;
+}
+
 /** Each reduced product once, at its biggest discount, with the recipes that buy it. */
 export function discountedProducts(recipes: Recipe[], catalog: Catalog, today: string): Discount[] {
-  const bought = recipes.map((recipe) => ({ recipe, ids: new Set(boughtIds(recipe, catalog)) }));
   return catalog.products
     .flatMap((product) => {
       const [best] = catalog.offers
@@ -81,9 +94,13 @@ export function discountedProducts(recipes: Recipe[], catalog: Catalog, today: s
           return percent > 0 ? [{ offer, percent }] : [];
         })
         .sort((a, b) => b.percent - a.percent || a.offer.price - b.offer.price);
-      const matched = catalog.matches.filter((m) => m.productId === product.id && m.status === "approved").map((m) => m.ingredientId);
-      const using = bought.filter(({ ids }) => matched.some((id) => ids.has(id))).map(({ recipe }) => recipe);
-      return best && using.length > 0 ? [{ product, ...best, recipes: using }] : [];
+      if (!best) return [];
+      const matched = new Set(catalog.matches.filter((m) => m.productId === product.id && m.status === "approved").map((m) => m.ingredientId));
+      const using = recipes.flatMap((recipe) => {
+        const servings = servingsBuying(recipe, best.offer, matched, catalog, today);
+        return servings === null ? [] : [{ recipe, servings }];
+      });
+      return using.length > 0 ? [{ product, ...best, recipes: using }] : [];
     })
     .sort((a, b) => b.percent - a.percent || a.product.id.localeCompare(b.product.id));
 }

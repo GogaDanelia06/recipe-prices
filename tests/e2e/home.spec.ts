@@ -86,6 +86,33 @@ test("the still version keeps its text apart and off the dark shape", async ({ p
   expect(gaps.covered).toBe(false);
 });
 
+test.describe("on small phones", () => {
+  for (const [width, height] of [[360, 640], [390, 664], [375, 812]] as const) {
+    test(`the finished price is readable at ${width}×${height}`, async ({ page }) => {
+      test.setTimeout(60_000);
+      await page.setViewportSize({ width, height });
+      await page.goto("/ka");
+      await expect(page.locator("canvas")).toBeVisible({ timeout: 20_000 });
+      await page.getByRole("button", { name: "ააწყვე ეს კერძი" }).click();
+      await expect(page.getByTestId("hero-total")).toHaveText(await bowlTotal(), { timeout: 20_000 });
+      const room = await page.getByTestId("hero").evaluate((hero) => {
+        const shape = [...hero.querySelectorAll("svg path")].map((p) => p.getBoundingClientRect()).find((box) => box.width > 0)!;
+        const links = hero.querySelector("a[href*=chicken]")!.getBoundingClientRect();
+        const canvas = hero.querySelector("canvas")!.getBoundingClientRect();
+        return { gap: shape.top - links.bottom, size: canvas.bottom - shape.top };
+      });
+      expect(room.gap).toBeGreaterThanOrEqual(0);
+      expect(room.size).toBeGreaterThan(140);
+    });
+  }
+
+  test("a phone on its side gets the still version", async ({ page }) => {
+    await page.setViewportSize({ width: 740, height: 360 });
+    await page.goto("/ka");
+    await expect(page.getByTestId("hero")).toHaveAttribute("data-still", "true");
+  });
+});
+
 test("nothing is wider than the screen", async ({ page }) => {
   await page.goto("/ka");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

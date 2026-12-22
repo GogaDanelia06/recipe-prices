@@ -32,7 +32,7 @@ export default async function BudgetPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <PageIntro title={words.budgetTitle} text={words.budgetText} lang={lang}>
+      <PageIntro title={words.budgetTitle} text={`${words.budgetText} ${words.basicsOut}`} lang={lang}>
         <BudgetForm lang={lang} amount={amount} servings={servings} invalid={asked && budget === null} />
       </PageIntro>
       {result && (result.fits.length > 0 ? (

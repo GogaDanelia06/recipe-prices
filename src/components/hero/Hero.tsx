@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { Component, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { formatLari } from "@/domain/money";
 import type { Lang } from "@/domain/types";
 import { t } from "@/i18n/dictionary";
@@ -33,7 +33,8 @@ interface Props {
   kcal: number;
 }
 
-const motionQuery = "(prefers-reduced-motion: reduce)";
+/** A phone on its side is too low for the bill and the bowl, so it gets the still version too. */
+const motionQuery = "(prefers-reduced-motion: reduce), (orientation: landscape) and (max-height: 500px)";
 const watchMotion = (notify: () => void) => {
   const query = matchMedia(motionQuery);
   query.addEventListener("change", notify);
@@ -63,7 +64,9 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
   const [broken, setBroken] = useState(false);
   const [stage, setStage] = useState({ building: false, landed: 0 });
   const [visible, setVisible] = useState(true);
+  const [floor, setFloor] = useState(0);
   const track = useRef<HTMLElement>(null);
+  const receipt = useRef<HTMLDivElement>(null);
   const labels: Labels = useRef({});
 
   const picture = canDraw === false || broken;
@@ -80,6 +83,15 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
     return () => observer.disconnect();
   }, []);
 
+  // On phones the bowl and the dark shape start below the bill, however long it is.
+  useEffect(() => {
+    const bill = receipt.current;
+    if (!bill) return;
+    const observer = new ResizeObserver(() => setFloor(bill.offsetTop + bill.offsetHeight));
+    observer.observe(bill);
+    return () => observer.disconnect();
+  }, []);
+
   const build = () => {
     if (!track.current) return;
     const { offsetTop, offsetHeight } = track.current;
@@ -88,19 +100,19 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
 
   return (
     <section ref={track} className={styles.track} data-still={still} data-testid="hero">
-      <div className={styles.panel} data-building={building}>
+      <div className={styles.panel} data-building={building} style={floor ? { "--floor": `${floor}px` } as CSSProperties : undefined}>
         <svg className={`${styles.shape} ${styles.wide}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
           <path d="M85 0C76 5 80 21 76.5 30C71 43 67 45 69 62C71 85 54 81 51.5 100H100V0Z" />
         </svg>
         <svg className={`${styles.shape} ${styles.tall}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-          <path d="M100 47C78 49 90 63 60 69C30 75 34 90 6 100H100Z" />
+          <path d="M100 0C78 4 90 30 60 42C30 53 34 81 6 100H100Z" />
         </svg>
 
         <div className={styles.canvas}>
           {picture && <Image className={styles.picture} data-testid="hero-still" src="/hero-still.webp" alt={recipeName} width={900} height={900} unoptimized />}
           {canDraw && !broken && (
             <Fallback onError={() => setBroken(true)}>
-              <Scene track={track} labels={labels} still={still} visible={visible} onStage={onStage} />
+              <Scene track={track} labels={labels} still={still} floor={floor} visible={visible} onStage={onStage} />
             </Fallback>
           )}
         </div>
@@ -125,7 +137,7 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
           </dl>
         </div>
 
-        <div className={`${styles.copy} ${styles.receipt}`} inert={!building && !still}>
+        <div ref={receipt} className={`${styles.copy} ${styles.receipt}`} inert={!building && !still}>
           <h2>{recipeName}, {words.forTwo}</h2>
           <ul>
             {products.map((p, i) => (
@@ -142,7 +154,7 @@ export function Hero({ lang, recipeId, recipeName, products, used, kcal }: Props
             <strong data-testid="hero-total">{formatLari(sum(landed))}</strong>
           </div>
           <div className={styles.after} data-in={landed === products.length} inert={landed !== products.length}>
-            <span>{words.used}: {formatLari(used)}</span>
+            <span>{words.used}: {formatLari(used)}. {words.heroBasics}</span>
             <Link href={`/${lang}/recipes/${recipeId}`}>{words.openRecipe}</Link>
             {!still && <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{words.replay}</button>}
           </div>

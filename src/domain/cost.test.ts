@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseProduct, costOf, needsFor } from "./cost";
+import { chooseProduct, costOf, needsFor, waterFor } from "./cost";
 import { makeCatalog, makeRecipe, offer, product, TODAY } from "./fixtures";
 import type { Catalog, Match } from "./types";
 
@@ -58,7 +58,12 @@ describe("costOf", () => {
     expect(cost(items)).toMatchObject({ pay: 400, used: 240 });
     expect(cost(items, { basics: true })).toMatchObject({ pay: 1000, used: 258 });
   });
-  it("never mentions water", () => {
+  it("measures water for the method without charging for it", () => {
+    const recipe = makeRecipe({ ingredients: [chicken, { ingredientId: "water", amount: 300 }] });
+    expect(waterFor(recipe, 4, makeCatalog())).toBe(600);
+    expect(waterFor(makeRecipe(), 4, makeCatalog())).toBe(0);
+  });
+  it("never charges for water", () => {
     expect(cost([chicken, { ingredientId: "water", amount: 1000 }], { basics: true })).toMatchObject({ pay: 1000 - 600, missing: [] });
     expect(cost([{ ingredientId: "water", amount: 1000 }]).lines).toEqual([]);
   });

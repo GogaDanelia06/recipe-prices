@@ -73,6 +73,11 @@ describe("changing the list", () => {
     const list = addRecipe({ ...saved(["one"]), ticked: ["chicken", "egg"], removed: ["chicken", "oil"] }, { recipeId: "two", servings: 2, owned: [] }, ["chicken"]);
     expect([list.ticked, list.removed]).toEqual([["egg"], ["oil"]]);
   });
+  it("leaves food alone that the new recipe does not have to buy", () => {
+    const before = { ...saved(["one"]), ticked: ["chicken", "egg"], removed: ["oil"] };
+    const list = addRecipe(before, { recipeId: "two", servings: 2, owned: ["chicken"] }, ["chicken", "oil"]);
+    expect([list.ticked, list.removed]).toEqual([["chicken", "egg"], []]);
+  });
   it("forgets ticks and removals with the last recipe", () => {
     expect(removeRecipe({ ...saved(["one"]), ticked: ["egg"], removed: ["oil"] }, "one")).toEqual(EMPTY_LIST);
     expect(removeRecipe(saved(["one"], ["two"]), "one")).toEqual(saved(["two"]));

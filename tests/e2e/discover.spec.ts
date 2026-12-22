@@ -111,6 +111,22 @@ test("discounts are biggest first and lead to recipes", async ({ page }) => {
   await expectBothTotals(page);
 });
 
+test("a discount link opens a recipe that buys the discounted product", async ({ page }) => {
+  await page.goto("/en/discounts");
+  const eggs = page.getByTestId("discount").filter({ has: page.getByRole("heading", { name: "Egg, 10 pc" }) });
+  await eggs.getByRole("link").first().click();
+  await expect(page.getByTestId("line-egg")).toContainText("Egg, 10 pc");
+});
+
+for (const path of ["", "/recipes", "/budget", "/at-home"]) {
+  test(`${path || "home"} says that small basics are not in the price`, async ({ page }) => {
+    await page.goto(`/en${path}`);
+    await expect(page.getByText(/without small amounts of oil, salt, pepper and sugar/i).last()).toBeVisible();
+    await page.goto(`/ka${path}`);
+    await expect(page.getByText(/მცირე რაოდენობით ზეთი, მარილი, პილპილი და შაქარი არ შედის/).last()).toBeVisible();
+  });
+}
+
 test.describe("food at home", () => {
   for (const [lang, word] of [["en", "ქათმის ფილე"], ["ka", "chicken fil"]] as const) {
     test(`finds food by its other name on /${lang}`, async ({ page }) => {

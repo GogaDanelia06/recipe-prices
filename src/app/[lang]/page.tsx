@@ -56,7 +56,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
       <section className={styles.cheapest} aria-labelledby="cheapest">
         <h2 id="cheapest">{words.cheapestToday}</h2>
-        <p>{words.cheapestNote}</p>
+        <p>{words.cheapestNote} {words.basicsOut}</p>
         <RecipeGrid cards={cheapest.map((summary) => ({ summary }))} lang={lang} />
       </section>
     </>

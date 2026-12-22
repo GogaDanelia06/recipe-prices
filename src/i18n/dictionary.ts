@@ -95,7 +95,7 @@ const words = {
   noMatchHelp: { ka: "სცადე უფრო მაღალი ფასი ან მეტი დრო.", en: "Try a higher price or more time." },
   clearFilters: { ka: "ფილტრების გასუფთავება", en: "Clear filters" },
   budgetTitle: { ka: "რამდენის დახარჯვა გინდა?", en: "How much do you want to spend?" },
-  budgetText: { ka: "გაჩვენებთ კერძებს, რომელთა ყველა პროდუქტი ამ თანხაში ეტევა.", en: "We show dishes whose whole shopping bill fits this amount." },
+  budgetText: { ka: "გაჩვენებთ კერძებს, რომელთა პროდუქტები ამ თანხაში ეტევა.", en: "We show dishes whose shopping fits this amount." },
   budgetLabel: { ka: "ბიუჯეტი, ₾", en: "Budget, ₾" },
   showDishes: { ka: "კერძების ნახვა", en: "Show dishes" },
   budgetHint: { ka: "შეიყვანე 0-ზე მეტი თანხა, მაგალითად 15,50.", en: "Enter an amount above 0, for example 15.50." },
@@ -129,6 +129,12 @@ const words = {
   combined: { ka: "ერთნაირი პროდუქტები გაერთიანებულია, ამიტომ ჯამი შეიძლება ცალკეული რეცეპტების ჯამზე ნაკლები იყოს.", en: "Shared products are combined, so this can cost less than the recipes added up one by one." },
   noPriceTitle: { ka: "ფასი არ გვაქვს", en: "No price yet" },
   total: { ka: "სულ", en: "Total" },
+  basicsOut: {
+    ka: "მცირე რაოდენობით ზეთი, მარილი, პილპილი და შაქარი არ შედის.",
+    en: "This is without small amounts of oil, salt, pepper and sugar.",
+  },
+  heroBasics: { ka: "ზეთი, მარილი და პილპილი ჯამში არ შედის.", en: "Oil, salt and pepper are not included." },
+  notInPrice: { ka: "ფასში არ შედის", en: "not in the price" },
   cheapestNote: { ka: "ფასი ორ ულუფაზე, მთლიანი შეფუთვებით.", en: "Price for two servings, buying whole packs." },
 } satisfies Record<string, Text>;
 

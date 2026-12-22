@@ -31,7 +31,7 @@ export default async function AtHomePage({ params, searchParams }: Props) {
 
   return (
     <>
-      <PageIntro title={words.atHomeTitle} text={words.atHomeText} lang={lang}><IngredientPicker foods={foods} lang={lang} /></PageIntro>
+      <PageIntro title={words.atHomeTitle} text={`${words.atHomeText} ${words.basicsOut}`} lang={lang}><IngredientPicker foods={foods} lang={lang} /></PageIntro>
       {owned.length === 0 ? <Results title={words.pickFirst} /> : (
         <Results title={formatCount(found.length, lang)}>
           <RecipeGrid cards={found.map((summary) => ({ summary, query: `have=${owned.join(",")}`, note: words.stillToPay }))} lang={lang} />

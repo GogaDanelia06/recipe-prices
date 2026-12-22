@@ -45,6 +45,13 @@ export function needsFor(recipe: Recipe, servings: number, catalog: Catalog, own
   });
 }
 
+/** Water is free, so it is never a need, but the method still depends on its amount. */
+export function waterFor(recipe: Recipe, servings: number, catalog: Catalog): number {
+  const water = new Set(catalog.ingredients.filter((i) => i.water).map((i) => i.id));
+  const amount = recipe.ingredients.reduce((sum, i) => sum + (water.has(i.ingredientId) ? i.amount : 0), 0);
+  return (amount * servings) / recipe.servings;
+}
+
 function priceFor(product: Product, offer: Offer, amount: number): Choice {
   const share = amount / product.packSize;
   const used = Math.round(share * offer.price);

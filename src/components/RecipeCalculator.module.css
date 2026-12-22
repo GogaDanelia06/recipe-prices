@@ -30,3 +30,4 @@
   .lines li { gap: 8px; }
   .price s { display: block; margin: 0; }
 }
+.size { padding: 8px 0; font-weight: 500; text-align: left; text-decoration: underline; text-underline-offset: 5px; }

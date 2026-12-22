@@ -10,7 +10,7 @@ import { tbilisiDate } from "@/domain/offers";
 import { readServings } from "@/domain/servings";
 import { readIds } from "@/domain/query";
 import { t } from "@/i18n/dictionary";
-import { reasonText } from "@/i18n/format";
+import { methodFor, reasonText } from "@/i18n/format";
 import { langFrom } from "@/i18n/lang";
 import styles from "./page.module.css";
 
@@ -62,6 +62,7 @@ export default async function RecipePage({ params, searchParams }: Props) {
           <div className={styles.side}>
             <section className={styles.method}>
               <h2>{words.method}</h2>
+              <p>{methodFor(recipe.servings, lang)}</p>
               <ol>{recipe.steps.map((step, i) => <li key={i}>{step[lang]}</li>)}</ol>
             </section>
             <section className={styles.health}>

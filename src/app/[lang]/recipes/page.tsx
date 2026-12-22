@@ -27,7 +27,7 @@ export default async function RecipesPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <PageIntro title={words.recipes} text={words.recipesText} lang={lang}><RecipeFilters lang={lang} /></PageIntro>
+      <PageIntro title={words.recipes} text={`${words.recipesText} ${words.basicsOut}`} lang={lang}><RecipeFilters lang={lang} /></PageIntro>
       {found.length > 0 ? (
         <Results title={formatCount(found.length, lang)}><RecipeGrid cards={found.map((summary) => ({ summary }))} lang={lang} /></Results>
       ) : (

@@ -27,8 +27,7 @@ it.each([["greek-salad", "normal"], ["homemade-fries", "junk"], ["pelamushi", "n
   });
 
 describe.each(recipes.map((r) => [r.id, r] as const))("%s", (_id, recipe) => {
-  it("is a draft with at least 3 steps", () => {
-    expect(recipe.status).toBe("draft");
+  it("has at least 3 steps", () => {
     expect(recipe.steps.length).toBeGreaterThanOrEqual(3);
   });
   it("is written in Georgian letters in the Georgian version", () => {
