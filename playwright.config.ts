@@ -15,5 +15,5 @@ export default defineConfig({
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
     { name: "phone", use: { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true } },
   ],
-  webServer: { command: "npm run build && npx next start --port 3101", url: `${url}/ka`, timeout: 120_000, reuseExistingServer: false },
+  webServer: { command: "pnpm build && pnpm exec next start --port 3101", url: `${url}/ka`, timeout: 120_000, reuseExistingServer: false },
 });

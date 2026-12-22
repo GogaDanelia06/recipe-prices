@@ -1,4 +1,4 @@
-/** Collects today's prices: `npm run prices`. One store failing leaves the others, and its own last list, untouched. */
+/** Collects today's prices: `pnpm prices`. One store failing leaves the others, and its own last list, untouched. */
 import { mkdir, writeFile } from "node:fs/promises";
 import { collectors } from "./stores.mjs";
 

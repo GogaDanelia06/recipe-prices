@@ -36,4 +36,4 @@ Each line says what was decided, why, and what it costs if it was wrong.
 - Lobio shows 110 minutes but also needs an overnight soak. Fried chicken takes longer than the 60 minutes shown. Ostri is called spicy but has no hot pepper.
 - English says "1 servings" on the recipe page. The "page not found" page always starts in Georgian.
 - If drafts are hidden before the chicken rice bowl is approved, the home page will not open.
-- Two lockfiles are saved (npm and pnpm), but the project uses npm.
+- Two lockfiles were saved (npm and pnpm). Since 2026-12-22 the project uses only pnpm; `trial/` still has its own npm lockfile.

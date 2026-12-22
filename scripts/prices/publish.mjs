@@ -1,5 +1,5 @@
 /**
- * Puts the collected prices of the linked products on the site: `npm run prices:publish`.
+ * Puts the collected prices of the linked products on the site: `pnpm prices:publish`.
  * Nothing is guessed. A product that was renamed, or whose price moved a lot, keeps its last price until someone checks it.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
