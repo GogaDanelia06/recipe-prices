@@ -18,7 +18,7 @@ const offerSchema = z
 const recipeSchema = z.object({
   id: filled, name: text, description: text, steps: z.array(text).min(1), minutes: z.int().positive(), servings: z.int().positive(),
   meal: z.enum(MEALS), status: z.enum(["draft", "approved"]),
-  photo: z.object({ src: filled, author: filled, license: filled, url: z.url() }).optional(),
+  photo: z.object({ src: filled, author: filled, license: filled, licenseUrl: z.url(), url: z.url() }).optional(),
   ingredients: z.array(z.object({ ingredientId: filled, amount: positive, eatenShare: z.number().positive().max(1).optional() })).min(1),
 });
 

@@ -1,4 +1,5 @@
 import type { Meal, Recipe, RecipeIngredient, Text } from "@/domain/types";
+import { photos } from "../photos";
 
 type Row = [ingredientId: string, amount: number, extra?: Pick<RecipeIngredient, "optional" | "eatenShare">];
 
@@ -18,7 +19,7 @@ const text = ([ka, en]: [string, string]): Text => ({ ka, en });
 
 /** A recipe is a draft until the owner approves it. */
 export const draft = (meal: Meal, { id, approved, name, about, minutes, servings, ingredients, steps }: Draft): Recipe => ({
-  id, meal, minutes, servings, status: approved ? "approved" : "draft",
+  id, meal, minutes, servings, photo: photos[id], status: approved ? "approved" : "draft",
   name: text(name),
   description: text(about),
   steps: steps.map(text),

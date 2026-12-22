@@ -14,11 +14,11 @@ export function RecipeImage({ recipe, lang, credit = false }: { recipe: Recipe; 
       </div>
     );
   }
-  const { src, author, license, url } = recipe.photo;
+  const { src, author, license, licenseUrl, url } = recipe.photo;
   return (
     <figure className={styles.frame}>
       <Image src={src} alt={recipe.name[lang]} fill sizes="(max-width: 760px) 100vw, 50vw" />
-      {credit && <figcaption>{words.photoBy}: <a href={url}>{author}</a>, {license}</figcaption>}
+      {credit && <figcaption>{words.photoBy}: <a href={url}>{author}</a>, <a href={licenseUrl}>{license}</a>, {words.cropped}</figcaption>}
     </figure>
   );
 }

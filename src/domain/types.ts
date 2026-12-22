@@ -46,6 +46,7 @@ export interface Photo {
   src: string;
   author: string;
   license: string;
+  licenseUrl: string;
   url: string;
 }
 

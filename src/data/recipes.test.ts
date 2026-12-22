@@ -1,3 +1,4 @@
+import { statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { healthOf } from "@/domain/health";
 import { MEALS } from "@/domain/types";
@@ -42,6 +43,18 @@ it("keeps the eight foods from the approved home screen in the bowl", async () =
   const bowl = await getRecipe("chicken-rice-bowl");
   const ids = bowl?.ingredients.map((i) => i.ingredientId);
   for (const id of ["rice", "chicken", "chickpeas", "cucumber", "cherry-tomato", "egg", "basil", "lemon"]) expect(ids).toContain(id);
+});
+
+it("has 21 photos, each with a file and a full credit", () => {
+  const photos = recipes.flatMap((r) => (r.photo ? [{ id: r.id, ...r.photo }] : []));
+  expect(photos).toHaveLength(21);
+  for (const { id, src, author, license, licenseUrl, url } of photos) {
+    expect(src).toBe(`/photos/${id}.webp`);
+    expect(statSync(`public${src}`).size).toBeLessThan(400_000);
+    expect(author && license).toBeTruthy();
+    expect(licenseUrl).toMatch(/^https:/);
+    expect(url).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+  }
 });
 
 it("returns null for an unknown recipe", async () => {

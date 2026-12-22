@@ -124,6 +124,17 @@ test("food at home lowers the totals and basics raise them", async ({ page }) =>
   await expect(page.getByTestId("pay-total")).toHaveText(formatLari((await bowlCost(2, ["chicken"], true)).pay));
 });
 
+test("a photo loads and names its photographer and licence", async ({ page }) => {
+  await page.goto("/en/recipes/beef-kharcho");
+  const photo = page.getByRole("img", { name: "Beef kharcho" });
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const credit = page.locator("figcaption");
+  await expect(credit).toContainText("A.Savin");
+  await expect(credit).toContainText("cropped");
+  await expect(credit.getByRole("link", { name: "CC BY-SA 3.0" })).toHaveAttribute("href", /creativecommons\.org\/licenses\/by-sa\/3\.0/);
+});
+
 test("a missing price is named and the total says from", async ({ page }) => {
   await page.goto("/en/recipes/hummus");
   await expect(page.getByTestId("missing")).toContainText("Tahini");

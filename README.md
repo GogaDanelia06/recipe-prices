@@ -34,6 +34,10 @@ Run `npm run e2e` with nothing else heavy running: the test browser draws the 3D
 
 New recipes are drafts. After the owner approves one in `docs/recipe-review.md`, add `approved: true` to it. `SHOW_DRAFTS` in `src/data/index.ts` must be `false` before the site goes public.
 
+## Add a photo
+
+Save it as `public/photos/<recipe id>.webp`, about 1200 pixels wide, and add its photographer, licence and links to `src/data/photos.ts`. The recipe page shows the credit. Free licences require it, so do not remove it.
+
 ## Change a demo price
 
 Edit `DEMO_PRICES` in `src/data/products.ts`. Prices are in tetri: `399` is 3.99₾. `sale(560)` adds the old price, and `kilo(...)` is for food sold by weight. The home page dish is `chicken-rice-bowl`, so its prices change there too.

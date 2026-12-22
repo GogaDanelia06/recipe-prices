@@ -49,6 +49,7 @@ const words = {
   salt: { ka: "მარილი", en: "Salt" },
   illustration: { ka: "ილუსტრაცია", en: "Illustration" },
   photoBy: { ka: "ფოტო", en: "Photo" },
+  cropped: { ka: "მოჭრილია", en: "cropped" },
   heroA: { ka: "გემრიელი სადილი", en: "A good dinner" },
   heroB: { ka: "დღევანდელ ფასად", en: "at today’s prices" },
   heroText: {
